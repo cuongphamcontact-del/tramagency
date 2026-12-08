@@ -15,16 +15,7 @@
 <style>html{scroll-behavior:smooth}section[id]{scroll-margin-top:90px}
 #tram-popup{display:none !important}
 #tram-popup.show{display:flex !important}
-@media (max-width: 760px){
-  #tram-nav{display:none !important}
-  header > div:last-child{flex-wrap:nowrap !important;gap:10px !important}
-  header img{height:30px !important}
-  header a[href="#contact"]{padding:10px 14px !important;font-size:13px !important;white-space:nowrap}
-  h1{font-size:46px !important}
-  h2{font-size:40px !important}
-  section{padding-top:80px !important;padding-bottom:80px !important}
-  form{padding:32px 22px !important}
-}</style>
+</style>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
@@ -60,7 +51,7 @@ input,select,textarea,button{font-family:inherit}
 @keyframes tram-pulse{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.9);opacity:0}}
 @keyframes tram-glow{0%,100%{box-shadow:0 0 0 6px rgba(34,193,241,0.12),0 0 50px rgba(34,193,241,0.55),inset -14px -18px 36px rgba(3,10,40,0.55),inset 8px 10px 24px rgba(255,255,255,0.25)}50%{box-shadow:0 0 0 10px rgba(34,193,241,0.18),0 0 90px rgba(34,193,241,0.85),inset -14px -18px 36px rgba(3,10,40,0.55),inset 8px 10px 24px rgba(255,255,255,0.3)}}
 @keyframes tram-twinkle{0%,100%{opacity:.15}50%{opacity:.9}}
-@media (max-width: 760px){.tram-scene{transform:scale(0.62)}}
+
 .tm-wrap{isolation:isolate}
 .tm-grid{position:absolute;inset:-40px;background-image:linear-gradient(rgba(124,203,255,0.09) 1px,transparent 1px),linear-gradient(90deg,rgba(124,203,255,0.09) 1px,transparent 1px);background-size:40px 40px;animation:tm-grid 8s linear infinite;-webkit-mask-image:radial-gradient(ellipse at 60% 50%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse at 60% 50%,#000 20%,transparent 75%)}
 .tm-orb{position:absolute;border-radius:50%;filter:blur(20px);animation:tm-float 12s ease-in-out infinite}
@@ -102,6 +93,39 @@ input,select,textarea,button{font-family:inherit}
 @keyframes tm-pingk{0%{transform:scale(0.6);opacity:1}100%{transform:scale(1.8);opacity:0}}
 @media (max-width: 760px){.tm-pad{padding:36px 18px !important;gap:32px !important}.tm-num.tm-glow{font-size:52px !important}#meta-partner h2{font-size:40px !important}}
 @media (prefers-reduced-motion: reduce){.tm-grid,.tm-orb,.tm-scan,.tm-badge::after,.tm-live,.tm-caret,.tm-grad-text,.tm-card::before,.tm-dot,.tm-spin-slow,.tm-spin-rev,.tm-ping::after{animation:none}}
+.tl-viewport{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.tl-track{display:flex;gap:18px;width:max-content;padding:8px 0}
+.tl-left{animation:tl-left 48s linear infinite}
+.tl-right{animation:tl-right 52s linear infinite}
+.tl-viewport:hover .tl-track{animation-play-state:paused}
+.tl-tile{flex:0 0 auto;width:196px;height:104px;border-radius:18px;overflow:hidden;border:1px solid #E1E8F2;box-shadow:0 10px 24px rgba(11,60,140,0.07);transition:transform .25s,box-shadow .25s}
+.tl-tile:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(11,60,140,0.16)}
+@keyframes tl-left{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes tl-right{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@media (max-width: 760px){.tl-tile{width:150px;height:80px;border-radius:14px}.tl-track{gap:12px}#clients h2{font-size:38px !important}}
+@media (prefers-reduced-motion: reduce){.tl-left,.tl-right{animation:none}}
+@media (max-width: 760px){
+#tram-nav{display:none !important}
+header > div:last-child{flex-wrap:nowrap !important;gap:10px !important}
+header img{height:30px !important}
+header a[href="#contact"]{padding:10px 14px !important;font-size:13px !important;white-space:nowrap}
+h1{font-size:44px !important}
+h1 span span{display:none !important}
+h2{font-size:38px !important}
+section{padding-top:72px !important;padding-bottom:72px !important}
+#clients,#meta-partner{padding-bottom:0 !important}
+#platforms{padding-top:22px !important;padding-bottom:22px !important}
+#platforms > div{flex-direction:column !important;align-items:flex-start !important;gap:14px !important}
+#platforms > div > div{width:100% !important}
+#services article{min-height:0 !important;padding:26px !important}
+#services article h3{margin-top:8px !important}
+#why-us div[style*="min-height: 226px"]{min-height:0 !important;padding:28px 24px !important}
+.tram-orbit-box{height:440px !important;flex-basis:100% !important}
+.tram-scene{transform:scale(0.56) !important}
+form{padding:30px 20px !important;border-radius:26px !important}
+.tram-fab{padding:6px !important}
+.tram-fab-text{display:none}
+}
 @media (prefers-reduced-motion: reduce){.tram-in,.tram-out,.tram-face,.tram-sweep,.tram-pulse,.tram-core,.tram-star{animation:none}}
 </style>
 
@@ -215,16 +239,258 @@ input,select,textarea,button{font-family:inherit}
 </section>
 
 <!-- ============ CLIENTS ============ -->
-<section id="clients" style="padding: 120px 24px 0">
-<div style="max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
-<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
-<span style="font-size: 13px; font-weight: 800; letter-spacing: 0.14em; color: #0B63E5">KHÁCH HÀNG ĐỒNG HÀNH</span>
-<h2 style="margin: 0; font-size: 72px; line-height: 1.04; font-weight: 800; letter-spacing: -0.035em"><span style="color: #0B63E5">250+</span> đối tác<br>đã dừng chân tại TRẠM.</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.8; color: #5C5868; max-width: 480px">Từ thương hiệu lớn đến doanh nghiệp đang tăng tốc — TRẠM Agency đồng hành trong hành trình chuyển đổi số toàn diện cho doanh nghiệp Việt.</p>
+<section id="clients" style="padding: 110px 0 0">
+<div style="max-width: 1280px; margin: 0 auto; padding: 0 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px 48px">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<span class="tl-eyebrow" style="font-size: 13px; font-weight: 800; letter-spacing: 0.14em; color: #0B63E5">KHÁCH HÀNG ĐỒNG HÀNH</span>
+<h2 style="margin: 0; font-size: 64px; line-height: 1.05; font-weight: 800; letter-spacing: -0.035em"><span style="color: #0B63E5">250+</span> thương hiệu<br>đã dừng chân tại TRẠM.</h2>
 </div>
-<div style="flex: 1.3 1 520px; min-width: 0; background: #FFFFFF; border: 1px solid #E1E8F2; border-radius: 28px; padding: 28px; box-shadow: 0 24px 50px rgba(11,60,140,0.08)">
-<img src="img/clients.png" alt="Logo khách hàng của TRẠM Agency: FPT, TOTO, Satori, Shopee, The 350F, Sibbee, Ý An, BMS, Ther Gab, The Forum, Camona Food, Miều, Học Bá, Micii HSK, Pinky, ZR Tiếng Trung Online, Phúc Nguyên, Moreson, Fly Up Resort, Across" style="width: 100%; height: auto; display: block; border-radius: 12px">
+<p style="flex: 0 1 420px; margin: 0; font-size: 17px; line-height: 1.8; color: #5C5868">Từ tập đoàn, chuỗi F&amp;B, giáo dục đến cơ quan nhà nước — TRẠM Agency đồng hành trong hành trình chuyển đổi số toàn diện cho doanh nghiệp Việt.</p>
 </div>
+<div class="tl-rows" style="margin-top: 56px; display: flex; flex-direction: column; gap: 18px">
+
+<div class="tl-viewport">
+<div class="tl-track tl-left">
+
+<div class="tl-tile" style="background: #FFFFFF">
+<img src="img/clients/vgreen.svg" alt="V-Green" loading="lazy" style="width: 100%; height: 100%; object-fit: contain; padding: 18px 22px; box-sizing: border-box; display: block">
+
+</div>
+
+<div class="tl-tile" style="background: #FFFFFF">
+<img src="img/clients/fpt.png" alt="FPT" loading="lazy" style="width: 100%; height: 100%; object-fit: contain; padding: 4px; box-sizing: border-box; display: block">
+
+</div>
+
+<div class="tl-tile" style="background: #FFFFFF">
+<img src="img/clients/shopee.png" alt="Shopee" loading="lazy" style="width: 100%; height: 100%; object-fit: contain; padding: 4px; box-sizing: border-box; display: block">
+
+</div>
+
+<div class="tl-tile" style="background: #FFFFFF">
+<img src="img/clients/toto.png" alt="TOTO" loading="lazy" style="width: 100%; height: 100%; object-fit: contain; padding: 4px; box-sizing: border-box; display: block">
+
+</div>
+
+<div class="tl-tile" style="background: linear-gradient(160deg,#FFFFFF,#FFF6E0)">
+
+<div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; gap: 2px; text-align: center"><span style="font-size: 12px; font-weight: 800; letter-spacing: 0.16em; color: #B3261E">CÔNG AN</span><span style="font-size: 20px; font-weight: 900; letter-spacing: 0.02em; color: #12355B">TP. HỒ CHÍ MINH</span></div>
+</div>
+
+<div class="tl-tile" style="background: #FFFFFF">
+<img src="img/clients/satori.png" alt="Satori" loading="lazy" style="width: 100%; height: 100%; object-fit: contain; padding: 4px; box-sizing: border-box; display: block">
+
+</div>
+
+<div class="tl-tile" style="background: #FFFFFF">
+<img src="img/clients/350f.png" alt="The 350F" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; padding: 0; box-sizing: border-box; display: block">
+
+</div>
+
+<div class="tl-tile" style="background: #FFFFFF">
+<img src="img/clients/bms.png" alt="BMS" loading="lazy" style="width: 100%; height: 100%; object-fit: contain; padding: 4px; box-sizing: border-box; display: block">
+
+</div>
+
+<div class="tl-tile" style="background: #FFFFFF">
+<img src="img/clients/theforum.png" alt="The Forum" loading="lazy" style="width: 100%; height: 100%; object-fit: contain; padding: 4px; box-sizing: border-box; display: block">
+
+</div>
+
+<div class="tl-tile" style="background: #FFFFFF">
+<img src="img/clients/camona.png" alt="Camona Food" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; padding: 0; box-sizing: border-box; display: block">
+
+</div>
+
+<div class="tl-tile" style="background: #FFFFFF">
+<img src="img/clients/hocba.png" alt="Học Bá" loading="lazy" style="width: 100%; height: 100%; object-fit: contain; padding: 4px; box-sizing: border-box; display: block">
+
+</div>
+
+<div class="tl-tile" style="background: #FFFFFF">
+<img src="img/clients/micii.png" alt="Micii HSK" loading="lazy" style="width: 100%; height: 100%; object-fit: contain; padding: 4px; box-sizing: border-box; display: block">
+
+</div>
+
+<div class="tl-tile" style="background: #FFFFFF">
+<img src="img/clients/vgreen.svg" alt="V-Green" loading="lazy" style="width: 100%; height: 100%; object-fit: contain; padding: 18px 22px; box-sizing: border-box; display: block">
+
+</div>
+
+<div class="tl-tile" style="background: #FFFFFF">
+<img src="img/clients/fpt.png" alt="FPT" loading="lazy" style="width: 100%; height: 100%; object-fit: contain; padding: 4px; box-sizing: border-box; display: block">
+
+</div>
+
+<div class="tl-tile" style="background: #FFFFFF">
+<img src="img/clients/shopee.png" alt="Shopee" loading="lazy" style="width: 100%; height: 100%; object-fit: contain; padding: 4px; box-sizing: border-box; display: block">
+
+</div>
+
+<div class="tl-tile" style="background: #FFFFFF">
+<img src="img/clients/toto.png" alt="TOTO" loading="lazy" style="width: 100%; height: 100%; object-fit: contain; padding: 4px; box-sizing: border-box; display: block">
+
+</div>
+
+<div class="tl-tile" style="background: linear-gradient(160deg,#FFFFFF,#FFF6E0)">
+
+<div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; gap: 2px; text-align: center"><span style="font-size: 12px; font-weight: 800; letter-spacing: 0.16em; color: #B3261E">CÔNG AN</span><span style="font-size: 20px; font-weight: 900; letter-spacing: 0.02em; color: #12355B">TP. HỒ CHÍ MINH</span></div>
+</div>
+
+<div class="tl-tile" style="background: #FFFFFF">
+<img src="img/clients/satori.png" alt="Satori" loading="lazy" style="width: 100%; height: 100%; object-fit: contain; padding: 4px; box-sizing: border-box; display: block">
+
+</div>
+
+<div class="tl-tile" style="background: #FFFFFF">
+<img src="img/clients/350f.png" alt="The 350F" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; padding: 0; box-sizing: border-box; display: block">
+
+</div>
+
+<div class="tl-tile" style="background: #FFFFFF">
+<img src="img/clients/bms.png" alt="BMS" loading="lazy" style="width: 100%; height: 100%; object-fit: contain; padding: 4px; box-sizing: border-box; display: block">
+
+</div>
+
+<div class="tl-tile" style="background: #FFFFFF">
+<img src="img/clients/theforum.png" alt="The Forum" loading="lazy" style="width: 100%; height: 100%; object-fit: contain; padding: 4px; box-sizing: border-box; display: block">
+
+</div>
+
+<div class="tl-tile" style="background: #FFFFFF">
+<img src="img/clients/camona.png" alt="Camona Food" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; padding: 0; box-sizing: border-box; display: block">
+
+</div>
+
+<div class="tl-tile" style="background: #FFFFFF">
+<img src="img/clients/hocba.png" alt="Học Bá" loading="lazy" style="width: 100%; height: 100%; object-fit: contain; padding: 4px; box-sizing: border-box; display: block">
+
+</div>
+
+<div class="tl-tile" style="background: #FFFFFF">
+<img src="img/clients/micii.png" alt="Micii HSK" loading="lazy" style="width: 100%; height: 100%; object-fit: contain; padding: 4px; box-sizing: border-box; display: block">
+
+</div>
+
+</div>
+</div>
+
+<div class="tl-viewport">
+<div class="tl-track tl-right">
+
+<div class="tl-tile" style="background: #FFFFFF">
+<img src="img/clients/greensm.svg" alt="Green SM" loading="lazy" style="width: 100%; height: 100%; object-fit: contain; padding: 18px 22px; box-sizing: border-box; display: block">
+
+</div>
+
+<div class="tl-tile" style="background: #FFFFFF">
+<img src="img/clients/sibbee.png" alt="Sibbee" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; padding: 0; box-sizing: border-box; display: block">
+
+</div>
+
+<div class="tl-tile" style="background: #FFFFFF">
+<img src="img/clients/yan.png" alt="Ý An" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; padding: 0; box-sizing: border-box; display: block">
+
+</div>
+
+<div class="tl-tile" style="background: #FFFFFF">
+<img src="img/clients/thergab.png" alt="Ther Gab" loading="lazy" style="width: 100%; height: 100%; object-fit: contain; padding: 4px; box-sizing: border-box; display: block">
+
+</div>
+
+<div class="tl-tile" style="background: #FFFFFF">
+<img src="img/clients/mieu.png" alt="Miều" loading="lazy" style="width: 100%; height: 100%; object-fit: contain; padding: 4px; box-sizing: border-box; display: block">
+
+</div>
+
+<div class="tl-tile" style="background: #FFFFFF">
+<img src="img/clients/pinky.png" alt="Pinky" loading="lazy" style="width: 100%; height: 100%; object-fit: contain; padding: 4px; box-sizing: border-box; display: block">
+
+</div>
+
+<div class="tl-tile" style="background: #FFFFFF">
+<img src="img/clients/zr.png" alt="ZR Tiếng Trung" loading="lazy" style="width: 100%; height: 100%; object-fit: contain; padding: 4px; box-sizing: border-box; display: block">
+
+</div>
+
+<div class="tl-tile" style="background: #FFFFFF">
+<img src="img/clients/phucnguyen.png" alt="Phúc Nguyên" loading="lazy" style="width: 100%; height: 100%; object-fit: contain; padding: 4px; box-sizing: border-box; display: block">
+
+</div>
+
+<div class="tl-tile" style="background: #FFFFFF">
+<img src="img/clients/moreson.png" alt="Moreson" loading="lazy" style="width: 100%; height: 100%; object-fit: contain; padding: 4px; box-sizing: border-box; display: block">
+
+</div>
+
+<div class="tl-tile" style="background: #FFFFFF">
+<img src="img/clients/flyup.png" alt="Fly Up Resort" loading="lazy" style="width: 100%; height: 100%; object-fit: contain; padding: 4px; box-sizing: border-box; display: block">
+
+</div>
+
+<div class="tl-tile" style="background: #FFFFFF">
+<img src="img/clients/across.png" alt="Across" loading="lazy" style="width: 100%; height: 100%; object-fit: contain; padding: 4px; box-sizing: border-box; display: block">
+
+</div>
+
+<div class="tl-tile" style="background: #FFFFFF">
+<img src="img/clients/greensm.svg" alt="Green SM" loading="lazy" style="width: 100%; height: 100%; object-fit: contain; padding: 18px 22px; box-sizing: border-box; display: block">
+
+</div>
+
+<div class="tl-tile" style="background: #FFFFFF">
+<img src="img/clients/sibbee.png" alt="Sibbee" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; padding: 0; box-sizing: border-box; display: block">
+
+</div>
+
+<div class="tl-tile" style="background: #FFFFFF">
+<img src="img/clients/yan.png" alt="Ý An" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; padding: 0; box-sizing: border-box; display: block">
+
+</div>
+
+<div class="tl-tile" style="background: #FFFFFF">
+<img src="img/clients/thergab.png" alt="Ther Gab" loading="lazy" style="width: 100%; height: 100%; object-fit: contain; padding: 4px; box-sizing: border-box; display: block">
+
+</div>
+
+<div class="tl-tile" style="background: #FFFFFF">
+<img src="img/clients/mieu.png" alt="Miều" loading="lazy" style="width: 100%; height: 100%; object-fit: contain; padding: 4px; box-sizing: border-box; display: block">
+
+</div>
+
+<div class="tl-tile" style="background: #FFFFFF">
+<img src="img/clients/pinky.png" alt="Pinky" loading="lazy" style="width: 100%; height: 100%; object-fit: contain; padding: 4px; box-sizing: border-box; display: block">
+
+</div>
+
+<div class="tl-tile" style="background: #FFFFFF">
+<img src="img/clients/zr.png" alt="ZR Tiếng Trung" loading="lazy" style="width: 100%; height: 100%; object-fit: contain; padding: 4px; box-sizing: border-box; display: block">
+
+</div>
+
+<div class="tl-tile" style="background: #FFFFFF">
+<img src="img/clients/phucnguyen.png" alt="Phúc Nguyên" loading="lazy" style="width: 100%; height: 100%; object-fit: contain; padding: 4px; box-sizing: border-box; display: block">
+
+</div>
+
+<div class="tl-tile" style="background: #FFFFFF">
+<img src="img/clients/moreson.png" alt="Moreson" loading="lazy" style="width: 100%; height: 100%; object-fit: contain; padding: 4px; box-sizing: border-box; display: block">
+
+</div>
+
+<div class="tl-tile" style="background: #FFFFFF">
+<img src="img/clients/flyup.png" alt="Fly Up Resort" loading="lazy" style="width: 100%; height: 100%; object-fit: contain; padding: 4px; box-sizing: border-box; display: block">
+
+</div>
+
+<div class="tl-tile" style="background: #FFFFFF">
+<img src="img/clients/across.png" alt="Across" loading="lazy" style="width: 100%; height: 100%; object-fit: contain; padding: 4px; box-sizing: border-box; display: block">
+
+</div>
+
+</div>
+</div>
+
 </div>
 </section>
 
@@ -491,7 +757,7 @@ input,select,textarea,button{font-family:inherit}
 <p style="margin: 0; font-size: 17px; line-height: 1.8; color: #C9C3D6; max-width: 460px">Chúng tôi không tách rời media, creative và dữ liệu. Mỗi kênh đều có vai trò riêng trong cùng một hành trình khách hàng.</p>
 <a href="#contact" style="align-self: flex-start; background: #FFFFFF; color: #16131F; text-decoration: none; font-weight: 700; font-size: 16px; padding: 16px 24px; border-radius: 999px; display: inline-flex; align-items: center; gap: 12px">Nói về bài toán của bạn <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
 </div>
-<div style="flex: 1.4 1 560px; min-width: 0; position: relative; height: 600px; border: 1px solid #263256; border-radius: 34px; background: radial-gradient(ellipse at 50% 55%, rgba(11,99,229,0.28) 0%, rgba(26,22,38,0) 60%), #141225; overflow: hidden"><div style="position: absolute; inset: 0"><span class="tram-star" style="left: 8%; top: 12%; animation-delay: 0s"></span><span class="tram-star" style="left: 22%; top: 82%; animation-delay: 1.2s"></span><span class="tram-star" style="left: 35%; top: 8%; animation-delay: 2.1s"></span><span class="tram-star" style="left: 62%; top: 90%; animation-delay: 0.6s"></span><span class="tram-star" style="left: 78%; top: 10%; animation-delay: 1.7s"></span><span class="tram-star" style="left: 92%; top: 30%; animation-delay: 2.6s"></span><span class="tram-star" style="left: 88%; top: 74%; animation-delay: 0.9s"></span><span class="tram-star" style="left: 12%; top: 50%; animation-delay: 3.1s"></span><span class="tram-star" style="left: 50%; top: 4%; animation-delay: 1.4s"></span><span class="tram-star" style="left: 70%; top: 60%; animation-delay: 2.3s"></span><span class="tram-star" style="left: 30%; top: 40%; animation-delay: 0.3s"></span><span class="tram-star" style="left: 95%; top: 55%; animation-delay: 1.9s"></span></div><div class="tram-stage"><div class="tram-scene"><div class="tram-plane tram-in"><div class="tram-ring" style="width: 640px; height: 640px; left: -320px; top: -320px; background: radial-gradient(circle, rgba(34,193,241,0.16) 0%, rgba(11,99,229,0.08) 35%, rgba(0,0,0,0) 70%)"></div><div class="tram-ring" style="width: 330px; height: 330px; left: -165px; top: -165px; border: 1px solid rgba(124,203,255,0.22)"></div><div class="tram-ring tram-sweep tram-in-sweep" style="width: 330px; height: 330px; left: -165px; top: -165px; border: 2px solid transparent; border-top-color: #22C1F1; border-right-color: rgba(34,193,241,0.35)"></div><div class="tram-arm" style="transform: rotateZ(0.0deg) translateX(165px)"><div class="tram-face tram-in-face" style="--a: 0.0deg"><div class="tram-chip" style="position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 10px; padding: 8px 16px 8px 8px; border-radius: 16px; white-space: nowrap; background: linear-gradient(160deg, rgba(40,52,92,0.92), rgba(16,20,40,0.92)); border: 1px solid rgba(140,190,255,0.28); box-shadow: 0 12px 30px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.12)"><div style="width: 36px; height: 36px; border-radius: 11px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.3)"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z" fill="#0866FF"></path></svg></div><div style="display: flex; flex-direction: column; gap: 1px"><span style="font-size: 13px; font-weight: 700; color: #FFFFFF">Facebook</span><span style="font-size: 10px; color: #9DB2D6">community</span></div></div></div></div><div class="tram-arm" style="transform: rotateZ(90.0deg) translateX(165px)"><div class="tram-face tram-in-face" style="--a: 90.0deg"><div class="tram-chip" style="position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 10px; padding: 8px 16px 8px 8px; border-radius: 16px; white-space: nowrap; background: linear-gradient(160deg, rgba(40,52,92,0.92), rgba(16,20,40,0.92)); border: 1px solid rgba(140,190,255,0.28); box-shadow: 0 12px 30px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.12)"><div style="width: 36px; height: 36px; border-radius: 11px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.3)"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" fill="#25F4EE" transform="translate(-0.7 -0.5)"></path><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" fill="#FE2C55" transform="translate(0.7 0.5)"></path><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" fill="#000000"></path></svg></div><div style="display: flex; flex-direction: column; gap: 1px"><span style="font-size: 13px; font-weight: 700; color: #FFFFFF">TikTok</span><span style="font-size: 10px; color: #9DB2D6">momentum</span></div></div></div></div><div class="tram-arm" style="transform: rotateZ(180.0deg) translateX(165px)"><div class="tram-face tram-in-face" style="--a: 180.0deg"><div class="tram-chip" style="position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 10px; padding: 8px 16px 8px 8px; border-radius: 16px; white-space: nowrap; background: linear-gradient(160deg, rgba(40,52,92,0.92), rgba(16,20,40,0.92)); border: 1px solid rgba(140,190,255,0.28); box-shadow: 0 12px 30px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.12)"><div style="width: 36px; height: 36px; border-radius: 11px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.3)"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.9414 17.9633c.229-1.879-.981-3.077-4.1758-4.0969-1.548-.528-2.277-1.22-2.26-2.1719.065-1.056 1.048-1.825 2.352-1.85a5.2898 5.2898 0 0 1 2.8838.89c.116.072.197.06.263-.039.09-.145.315-.494.39-.62.051-.081.061-.187-.068-.281-.185-.1369-.704-.4149-.983-.5319a6.4697 6.4697 0 0 0-2.5118-.514c-1.909.008-3.4129 1.215-3.5389 2.826-.082 1.1629.494 2.1078 1.73 2.8278.262.152 1.6799.716 2.2438.892 1.774.552 2.695 1.5419 2.478 2.6969-.197 1.047-1.299 1.7239-2.818 1.7439-1.2039-.046-2.2878-.537-3.1278-1.19l-.141-.11c-.104-.08-.218-.075-.287.03-.05.077-.376.547-.458.67-.077.108-.035.168.045.234.35.293.817.613 1.134.775a6.7097 6.7097 0 0 0 2.8289.727 4.9048 4.9048 0 0 0 2.0759-.354c1.095-.465 1.8029-1.394 1.9449-2.554zM11.9986 1.4009c-2.068 0-3.7539 1.95-3.8329 4.3899h7.6657c-.08-2.44-1.765-4.3899-3.8328-4.3899zm7.8516 22.5981-.08.001-15.7843-.002c-1.074-.04-1.863-.91-1.971-1.991l-.01-.195L1.298 6.2858a.459.459 0 0 1 .45-.494h4.9748C6.8448 2.568 9.1607 0 11.9996 0c2.8388 0 5.1537 2.5689 5.2757 5.7898h4.9678a.459.459 0 0 1 .458.483l-.773 15.5883-.007.131c-.094 1.094-.979 1.9769-2.0709 2.0059z" fill="#EE4D2D"></path></svg></div><div style="display: flex; flex-direction: column; gap: 1px"><span style="font-size: 13px; font-weight: 700; color: #FFFFFF">Shopee</span><span style="font-size: 10px; color: #9DB2D6">commerce</span></div></div></div></div><div class="tram-arm" style="transform: rotateZ(270.0deg) translateX(165px)"><div class="tram-face tram-in-face" style="--a: 270.0deg"><div class="tram-chip" style="position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 10px; padding: 8px 16px 8px 8px; border-radius: 16px; white-space: nowrap; background: linear-gradient(160deg, rgba(40,52,92,0.92), rgba(16,20,40,0.92)); border: 1px solid rgba(140,190,255,0.28); box-shadow: 0 12px 30px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.12)"><div style="width: 36px; height: 36px; border-radius: 11px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.3)"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"></path><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.650z"></path><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.880.92 7.540 2.560 10.780l7.970-6.190z"></path><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"></path></svg></div><div style="display: flex; flex-direction: column; gap: 1px"><span style="font-size: 13px; font-weight: 700; color: #FFFFFF">Google</span><span style="font-size: 10px; color: #9DB2D6">search</span></div></div></div></div><div class="tram-face tram-in-face" style="--a: 0deg"><div style="position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); width: 150px; height: 150px"><div class="tram-pulse" style="position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(34,193,241,0.6)"></div><div class="tram-pulse tram-pulse2" style="position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(34,193,241,0.6)"></div><div class="tram-core" style="position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 34% 28%, #9BE4FF 0%, #22A4F5 28%, #0B63E5 55%, #06205E 100%); box-shadow: 0 0 0 6px rgba(34,193,241,0.12), 0 0 60px rgba(34,193,241,0.65), inset -14px -18px 36px rgba(3,10,40,0.55), inset 8px 10px 24px rgba(255,255,255,0.25); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px"><img src="img/tram-mark-w.png" alt="TRẠM" style="width: 70px; height: auto; display: block; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.35))"><span style="font-size: 9px; font-weight: 800; letter-spacing: 0.2em; color: #DDF3FF">CENTRAL IDEA</span></div></div></div></div><div class="tram-plane tram-out"><div class="tram-ring" style="width: 530px; height: 530px; left: -265px; top: -265px; border: 1px solid rgba(124,203,255,0.22)"></div><div class="tram-ring tram-sweep tram-out-sweep" style="width: 530px; height: 530px; left: -265px; top: -265px; border: 2px solid transparent; border-top-color: #22C1F1; border-right-color: rgba(34,193,241,0.35)"></div><div class="tram-arm" style="transform: rotateZ(36.0deg) translateX(265px)"><div class="tram-face tram-out-face" style="--a: 36.0deg"><div class="tram-chip" style="position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 10px; padding: 8px 16px 8px 8px; border-radius: 16px; white-space: nowrap; background: linear-gradient(160deg, rgba(40,52,92,0.92), rgba(16,20,40,0.92)); border: 1px solid rgba(140,190,255,0.28); box-shadow: 0 12px 30px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.12)"><div style="width: 36px; height: 36px; border-radius: 11px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.3)"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="iggo" cx="0.3" cy="1.07" r="1.2"><stop offset="0" stop-color="#FFDD55"></stop><stop offset="0.12" stop-color="#FFC84D"></stop><stop offset="0.45" stop-color="#FF543E"></stop><stop offset="0.7" stop-color="#E1306C"></stop><stop offset="1" stop-color="#833AB4"></stop></radialGradient></defs><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077" fill="url(#iggo)"></path></svg></div><div style="display: flex; flex-direction: column; gap: 1px"><span style="font-size: 13px; font-weight: 700; color: #FFFFFF">Instagram</span><span style="font-size: 10px; color: #9DB2D6">visual</span></div></div></div></div><div class="tram-arm" style="transform: rotateZ(108.0deg) translateX(265px)"><div class="tram-face tram-out-face" style="--a: 108.0deg"><div class="tram-chip" style="position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 10px; padding: 8px 16px 8px 8px; border-radius: 16px; white-space: nowrap; background: linear-gradient(160deg, rgba(40,52,92,0.92), rgba(16,20,40,0.92)); border: 1px solid rgba(140,190,255,0.28); box-shadow: 0 12px 30px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.12)"><div style="width: 36px; height: 36px; border-radius: 11px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.3)"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" fill="#FF0000"></path><path d="M9.545 15.568V8.432L15.818 12z" fill="#FFFFFF"></path></svg></div><div style="display: flex; flex-direction: column; gap: 1px"><span style="font-size: 13px; font-weight: 700; color: #FFFFFF">YouTube</span><span style="font-size: 10px; color: #9DB2D6">video</span></div></div></div></div><div class="tram-arm" style="transform: rotateZ(180.0deg) translateX(265px)"><div class="tram-face tram-out-face" style="--a: 180.0deg"><div class="tram-chip" style="position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 10px; padding: 8px 16px 8px 8px; border-radius: 16px; white-space: nowrap; background: linear-gradient(160deg, rgba(40,52,92,0.92), rgba(16,20,40,0.92)); border: 1px solid rgba(140,190,255,0.28); box-shadow: 0 12px 30px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.12)"><div style="width: 36px; height: 36px; border-radius: 11px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.3)"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#0068FF"></rect><path d="M12.49 10.2722v-.4496h1.3467v6.3218h-.7704a.576.576 0 01-.5763-.5729l-.0006.0005a3.273 3.273 0 01-1.9372.6321c-1.8138 0-3.2844-1.4697-3.2844-3.2823 0-1.8125 1.4706-3.2822 3.2844-3.2822a3.273 3.273 0 011.9372.6321l.0006.0005zM6.9188 7.7896v.205c0 .3823-.051.6944-.2995 1.0605l-.03.0343c-.0542.0615-.1815.206-.2421.2843L2.024 14.8h4.8948v.7682a.5764.5764 0 01-.5767.5761H0v-.3622c0-.4436.1102-.6414.2495-.8476L4.8582 9.23H.1922V7.7896h6.7266zm8.5513 8.3548a.4805.4805 0 01-.4803-.4798v-7.875h1.4416v8.3548H15.47zM20.6934 9.6C22.52 9.6 24 11.0807 24 12.9044c0 1.8252-1.4801 3.306-3.3066 3.306-1.8264 0-3.3066-1.4808-3.3066-3.306 0-1.8237 1.4802-3.3044 3.3066-3.3044zm-10.1412 5.253c1.0675 0 1.9324-.8645 1.9324-1.9312 0-1.065-.865-1.9295-1.9324-1.9295s-1.9324.8644-1.9324 1.9295c0 1.0667.865 1.9312 1.9324 1.9312zm10.1412-.0033c1.0737 0 1.945-.8707 1.945-1.9453 0-1.073-.8713-1.9436-1.945-1.9436-1.0753 0-1.945.8706-1.945 1.9436 0 1.0746.8697 1.9453 1.945 1.9453z" fill="#FFFFFF" transform="translate(2.6 2.6) scale(0.783)"></path></svg></div><div style="display: flex; flex-direction: column; gap: 1px"><span style="font-size: 13px; font-weight: 700; color: #FFFFFF">Zalo</span><span style="font-size: 10px; color: #9DB2D6">conversation</span></div></div></div></div><div class="tram-arm" style="transform: rotateZ(252.0deg) translateX(265px)"><div class="tram-face tram-out-face" style="--a: 252.0deg"><div class="tram-chip" style="position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 10px; padding: 8px 16px 8px 8px; border-radius: 16px; white-space: nowrap; background: linear-gradient(160deg, rgba(40,52,92,0.92), rgba(16,20,40,0.92)); border: 1px solid rgba(140,190,255,0.28); box-shadow: 0 12px 30px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.12)"><div style="width: 36px; height: 36px; border-radius: 11px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.3)"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z" fill="#EA4335"></path></svg></div><div style="display: flex; flex-direction: column; gap: 1px"><span style="font-size: 13px; font-weight: 700; color: #FFFFFF">Email</span><span style="font-size: 10px; color: #9DB2D6">retention</span></div></div></div></div><div class="tram-arm" style="transform: rotateZ(324.0deg) translateX(265px)"><div class="tram-face tram-out-face" style="--a: 324.0deg"><div class="tram-chip" style="position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 10px; padding: 8px 16px 8px 8px; border-radius: 16px; white-space: nowrap; background: linear-gradient(160deg, rgba(40,52,92,0.92), rgba(16,20,40,0.92)); border: 1px solid rgba(140,190,255,0.28); box-shadow: 0 12px 30px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.12)"><div style="width: 36px; height: 36px; border-radius: 11px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.3)"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z" fill="#000000"></path></svg></div><div style="display: flex; flex-direction: column; gap: 1px"><span style="font-size: 13px; font-weight: 700; color: #FFFFFF">X</span><span style="font-size: 10px; color: #9DB2D6">culture</span></div></div></div></div></div></div></div><div style="position: absolute; left: 24px; bottom: 20px; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; color: #6F86B0">9 KÊNH · 1 ĐẦU MỐI</div></div>
+<div class="tram-orbit-box" style="flex: 1.4 1 560px; min-width: 0; position: relative; height: 600px; border: 1px solid #263256; border-radius: 34px; background: radial-gradient(ellipse at 50% 55%, rgba(11,99,229,0.28) 0%, rgba(26,22,38,0) 60%), #141225; overflow: hidden"><div style="position: absolute; inset: 0"><span class="tram-star" style="left: 8%; top: 12%; animation-delay: 0s"></span><span class="tram-star" style="left: 22%; top: 82%; animation-delay: 1.2s"></span><span class="tram-star" style="left: 35%; top: 8%; animation-delay: 2.1s"></span><span class="tram-star" style="left: 62%; top: 90%; animation-delay: 0.6s"></span><span class="tram-star" style="left: 78%; top: 10%; animation-delay: 1.7s"></span><span class="tram-star" style="left: 92%; top: 30%; animation-delay: 2.6s"></span><span class="tram-star" style="left: 88%; top: 74%; animation-delay: 0.9s"></span><span class="tram-star" style="left: 12%; top: 50%; animation-delay: 3.1s"></span><span class="tram-star" style="left: 50%; top: 4%; animation-delay: 1.4s"></span><span class="tram-star" style="left: 70%; top: 60%; animation-delay: 2.3s"></span><span class="tram-star" style="left: 30%; top: 40%; animation-delay: 0.3s"></span><span class="tram-star" style="left: 95%; top: 55%; animation-delay: 1.9s"></span></div><div class="tram-stage"><div class="tram-scene"><div class="tram-plane tram-in"><div class="tram-ring" style="width: 640px; height: 640px; left: -320px; top: -320px; background: radial-gradient(circle, rgba(34,193,241,0.16) 0%, rgba(11,99,229,0.08) 35%, rgba(0,0,0,0) 70%)"></div><div class="tram-ring" style="width: 330px; height: 330px; left: -165px; top: -165px; border: 1px solid rgba(124,203,255,0.22)"></div><div class="tram-ring tram-sweep tram-in-sweep" style="width: 330px; height: 330px; left: -165px; top: -165px; border: 2px solid transparent; border-top-color: #22C1F1; border-right-color: rgba(34,193,241,0.35)"></div><div class="tram-arm" style="transform: rotateZ(0.0deg) translateX(165px)"><div class="tram-face tram-in-face" style="--a: 0.0deg"><div class="tram-chip" style="position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 10px; padding: 8px 16px 8px 8px; border-radius: 16px; white-space: nowrap; background: linear-gradient(160deg, rgba(40,52,92,0.92), rgba(16,20,40,0.92)); border: 1px solid rgba(140,190,255,0.28); box-shadow: 0 12px 30px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.12)"><div style="width: 36px; height: 36px; border-radius: 11px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.3)"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z" fill="#0866FF"></path></svg></div><div style="display: flex; flex-direction: column; gap: 1px"><span style="font-size: 13px; font-weight: 700; color: #FFFFFF">Facebook</span><span style="font-size: 10px; color: #9DB2D6">community</span></div></div></div></div><div class="tram-arm" style="transform: rotateZ(90.0deg) translateX(165px)"><div class="tram-face tram-in-face" style="--a: 90.0deg"><div class="tram-chip" style="position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 10px; padding: 8px 16px 8px 8px; border-radius: 16px; white-space: nowrap; background: linear-gradient(160deg, rgba(40,52,92,0.92), rgba(16,20,40,0.92)); border: 1px solid rgba(140,190,255,0.28); box-shadow: 0 12px 30px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.12)"><div style="width: 36px; height: 36px; border-radius: 11px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.3)"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" fill="#25F4EE" transform="translate(-0.7 -0.5)"></path><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" fill="#FE2C55" transform="translate(0.7 0.5)"></path><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" fill="#000000"></path></svg></div><div style="display: flex; flex-direction: column; gap: 1px"><span style="font-size: 13px; font-weight: 700; color: #FFFFFF">TikTok</span><span style="font-size: 10px; color: #9DB2D6">momentum</span></div></div></div></div><div class="tram-arm" style="transform: rotateZ(180.0deg) translateX(165px)"><div class="tram-face tram-in-face" style="--a: 180.0deg"><div class="tram-chip" style="position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 10px; padding: 8px 16px 8px 8px; border-radius: 16px; white-space: nowrap; background: linear-gradient(160deg, rgba(40,52,92,0.92), rgba(16,20,40,0.92)); border: 1px solid rgba(140,190,255,0.28); box-shadow: 0 12px 30px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.12)"><div style="width: 36px; height: 36px; border-radius: 11px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.3)"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.9414 17.9633c.229-1.879-.981-3.077-4.1758-4.0969-1.548-.528-2.277-1.22-2.26-2.1719.065-1.056 1.048-1.825 2.352-1.85a5.2898 5.2898 0 0 1 2.8838.89c.116.072.197.06.263-.039.09-.145.315-.494.39-.62.051-.081.061-.187-.068-.281-.185-.1369-.704-.4149-.983-.5319a6.4697 6.4697 0 0 0-2.5118-.514c-1.909.008-3.4129 1.215-3.5389 2.826-.082 1.1629.494 2.1078 1.73 2.8278.262.152 1.6799.716 2.2438.892 1.774.552 2.695 1.5419 2.478 2.6969-.197 1.047-1.299 1.7239-2.818 1.7439-1.2039-.046-2.2878-.537-3.1278-1.19l-.141-.11c-.104-.08-.218-.075-.287.03-.05.077-.376.547-.458.67-.077.108-.035.168.045.234.35.293.817.613 1.134.775a6.7097 6.7097 0 0 0 2.8289.727 4.9048 4.9048 0 0 0 2.0759-.354c1.095-.465 1.8029-1.394 1.9449-2.554zM11.9986 1.4009c-2.068 0-3.7539 1.95-3.8329 4.3899h7.6657c-.08-2.44-1.765-4.3899-3.8328-4.3899zm7.8516 22.5981-.08.001-15.7843-.002c-1.074-.04-1.863-.91-1.971-1.991l-.01-.195L1.298 6.2858a.459.459 0 0 1 .45-.494h4.9748C6.8448 2.568 9.1607 0 11.9996 0c2.8388 0 5.1537 2.5689 5.2757 5.7898h4.9678a.459.459 0 0 1 .458.483l-.773 15.5883-.007.131c-.094 1.094-.979 1.9769-2.0709 2.0059z" fill="#EE4D2D"></path></svg></div><div style="display: flex; flex-direction: column; gap: 1px"><span style="font-size: 13px; font-weight: 700; color: #FFFFFF">Shopee</span><span style="font-size: 10px; color: #9DB2D6">commerce</span></div></div></div></div><div class="tram-arm" style="transform: rotateZ(270.0deg) translateX(165px)"><div class="tram-face tram-in-face" style="--a: 270.0deg"><div class="tram-chip" style="position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 10px; padding: 8px 16px 8px 8px; border-radius: 16px; white-space: nowrap; background: linear-gradient(160deg, rgba(40,52,92,0.92), rgba(16,20,40,0.92)); border: 1px solid rgba(140,190,255,0.28); box-shadow: 0 12px 30px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.12)"><div style="width: 36px; height: 36px; border-radius: 11px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.3)"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"></path><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.650z"></path><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.880.92 7.540 2.560 10.780l7.970-6.190z"></path><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"></path></svg></div><div style="display: flex; flex-direction: column; gap: 1px"><span style="font-size: 13px; font-weight: 700; color: #FFFFFF">Google</span><span style="font-size: 10px; color: #9DB2D6">search</span></div></div></div></div><div class="tram-face tram-in-face" style="--a: 0deg"><div style="position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); width: 150px; height: 150px"><div class="tram-pulse" style="position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(34,193,241,0.6)"></div><div class="tram-pulse tram-pulse2" style="position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(34,193,241,0.6)"></div><div class="tram-core" style="position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 34% 28%, #9BE4FF 0%, #22A4F5 28%, #0B63E5 55%, #06205E 100%); box-shadow: 0 0 0 6px rgba(34,193,241,0.12), 0 0 60px rgba(34,193,241,0.65), inset -14px -18px 36px rgba(3,10,40,0.55), inset 8px 10px 24px rgba(255,255,255,0.25); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px"><img src="img/tram-mark-w.png" alt="TRẠM" style="width: 70px; height: auto; display: block; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.35))"><span style="font-size: 9px; font-weight: 800; letter-spacing: 0.2em; color: #DDF3FF">CENTRAL IDEA</span></div></div></div></div><div class="tram-plane tram-out"><div class="tram-ring" style="width: 530px; height: 530px; left: -265px; top: -265px; border: 1px solid rgba(124,203,255,0.22)"></div><div class="tram-ring tram-sweep tram-out-sweep" style="width: 530px; height: 530px; left: -265px; top: -265px; border: 2px solid transparent; border-top-color: #22C1F1; border-right-color: rgba(34,193,241,0.35)"></div><div class="tram-arm" style="transform: rotateZ(36.0deg) translateX(265px)"><div class="tram-face tram-out-face" style="--a: 36.0deg"><div class="tram-chip" style="position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 10px; padding: 8px 16px 8px 8px; border-radius: 16px; white-space: nowrap; background: linear-gradient(160deg, rgba(40,52,92,0.92), rgba(16,20,40,0.92)); border: 1px solid rgba(140,190,255,0.28); box-shadow: 0 12px 30px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.12)"><div style="width: 36px; height: 36px; border-radius: 11px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.3)"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="iggo" cx="0.3" cy="1.07" r="1.2"><stop offset="0" stop-color="#FFDD55"></stop><stop offset="0.12" stop-color="#FFC84D"></stop><stop offset="0.45" stop-color="#FF543E"></stop><stop offset="0.7" stop-color="#E1306C"></stop><stop offset="1" stop-color="#833AB4"></stop></radialGradient></defs><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077" fill="url(#iggo)"></path></svg></div><div style="display: flex; flex-direction: column; gap: 1px"><span style="font-size: 13px; font-weight: 700; color: #FFFFFF">Instagram</span><span style="font-size: 10px; color: #9DB2D6">visual</span></div></div></div></div><div class="tram-arm" style="transform: rotateZ(108.0deg) translateX(265px)"><div class="tram-face tram-out-face" style="--a: 108.0deg"><div class="tram-chip" style="position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 10px; padding: 8px 16px 8px 8px; border-radius: 16px; white-space: nowrap; background: linear-gradient(160deg, rgba(40,52,92,0.92), rgba(16,20,40,0.92)); border: 1px solid rgba(140,190,255,0.28); box-shadow: 0 12px 30px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.12)"><div style="width: 36px; height: 36px; border-radius: 11px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.3)"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" fill="#FF0000"></path><path d="M9.545 15.568V8.432L15.818 12z" fill="#FFFFFF"></path></svg></div><div style="display: flex; flex-direction: column; gap: 1px"><span style="font-size: 13px; font-weight: 700; color: #FFFFFF">YouTube</span><span style="font-size: 10px; color: #9DB2D6">video</span></div></div></div></div><div class="tram-arm" style="transform: rotateZ(180.0deg) translateX(265px)"><div class="tram-face tram-out-face" style="--a: 180.0deg"><div class="tram-chip" style="position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 10px; padding: 8px 16px 8px 8px; border-radius: 16px; white-space: nowrap; background: linear-gradient(160deg, rgba(40,52,92,0.92), rgba(16,20,40,0.92)); border: 1px solid rgba(140,190,255,0.28); box-shadow: 0 12px 30px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.12)"><div style="width: 36px; height: 36px; border-radius: 11px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.3)"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#0068FF"></rect><path d="M12.49 10.2722v-.4496h1.3467v6.3218h-.7704a.576.576 0 01-.5763-.5729l-.0006.0005a3.273 3.273 0 01-1.9372.6321c-1.8138 0-3.2844-1.4697-3.2844-3.2823 0-1.8125 1.4706-3.2822 3.2844-3.2822a3.273 3.273 0 011.9372.6321l.0006.0005zM6.9188 7.7896v.205c0 .3823-.051.6944-.2995 1.0605l-.03.0343c-.0542.0615-.1815.206-.2421.2843L2.024 14.8h4.8948v.7682a.5764.5764 0 01-.5767.5761H0v-.3622c0-.4436.1102-.6414.2495-.8476L4.8582 9.23H.1922V7.7896h6.7266zm8.5513 8.3548a.4805.4805 0 01-.4803-.4798v-7.875h1.4416v8.3548H15.47zM20.6934 9.6C22.52 9.6 24 11.0807 24 12.9044c0 1.8252-1.4801 3.306-3.3066 3.306-1.8264 0-3.3066-1.4808-3.3066-3.306 0-1.8237 1.4802-3.3044 3.3066-3.3044zm-10.1412 5.253c1.0675 0 1.9324-.8645 1.9324-1.9312 0-1.065-.865-1.9295-1.9324-1.9295s-1.9324.8644-1.9324 1.9295c0 1.0667.865 1.9312 1.9324 1.9312zm10.1412-.0033c1.0737 0 1.945-.8707 1.945-1.9453 0-1.073-.8713-1.9436-1.945-1.9436-1.0753 0-1.945.8706-1.945 1.9436 0 1.0746.8697 1.9453 1.945 1.9453z" fill="#FFFFFF" transform="translate(2.6 2.6) scale(0.783)"></path></svg></div><div style="display: flex; flex-direction: column; gap: 1px"><span style="font-size: 13px; font-weight: 700; color: #FFFFFF">Zalo</span><span style="font-size: 10px; color: #9DB2D6">conversation</span></div></div></div></div><div class="tram-arm" style="transform: rotateZ(252.0deg) translateX(265px)"><div class="tram-face tram-out-face" style="--a: 252.0deg"><div class="tram-chip" style="position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 10px; padding: 8px 16px 8px 8px; border-radius: 16px; white-space: nowrap; background: linear-gradient(160deg, rgba(40,52,92,0.92), rgba(16,20,40,0.92)); border: 1px solid rgba(140,190,255,0.28); box-shadow: 0 12px 30px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.12)"><div style="width: 36px; height: 36px; border-radius: 11px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.3)"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z" fill="#EA4335"></path></svg></div><div style="display: flex; flex-direction: column; gap: 1px"><span style="font-size: 13px; font-weight: 700; color: #FFFFFF">Email</span><span style="font-size: 10px; color: #9DB2D6">retention</span></div></div></div></div><div class="tram-arm" style="transform: rotateZ(324.0deg) translateX(265px)"><div class="tram-face tram-out-face" style="--a: 324.0deg"><div class="tram-chip" style="position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 10px; padding: 8px 16px 8px 8px; border-radius: 16px; white-space: nowrap; background: linear-gradient(160deg, rgba(40,52,92,0.92), rgba(16,20,40,0.92)); border: 1px solid rgba(140,190,255,0.28); box-shadow: 0 12px 30px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.12)"><div style="width: 36px; height: 36px; border-radius: 11px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.3)"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z" fill="#000000"></path></svg></div><div style="display: flex; flex-direction: column; gap: 1px"><span style="font-size: 13px; font-weight: 700; color: #FFFFFF">X</span><span style="font-size: 10px; color: #9DB2D6">culture</span></div></div></div></div></div></div></div><div style="position: absolute; left: 24px; bottom: 20px; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; color: #6F86B0">9 KÊNH · 1 ĐẦU MỐI</div></div>
 </div>
 </section>
 
@@ -788,7 +1054,7 @@ input,select,textarea,button{font-family:inherit}
 <span style="display: flex; align-items: center; gap: 8px; font-size: 11px; color: #A9AFCB"><span style="width: 7px; height: 7px; border-radius: 50%; background: #2BD38A"></span>Phản hồi trong giờ làm việc</span>
 </div>
 
-<a href="https://zalo.me/0362369102" style="display: inline-flex; align-items: center; gap: 10px; background: linear-gradient(135deg, #1A8CFF, #0068FF); color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 14px; padding: 8px 20px 8px 8px; border-radius: 999px; border: 2px solid #FFFFFF; box-shadow: 0 12px 26px rgba(0,104,255,0.4)"><span style="width: 38px; height: 38px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#0068FF"></rect><path d="M12.49 10.2722v-.4496h1.3467v6.3218h-.7704a.576.576 0 01-.5763-.5729l-.0006.0005a3.273 3.273 0 01-1.9372.6321c-1.8138 0-3.2844-1.4697-3.2844-3.2823 0-1.8125 1.4706-3.2822 3.2844-3.2822a3.273 3.273 0 011.9372.6321l.0006.0005zM6.9188 7.7896v.205c0 .3823-.051.6944-.2995 1.0605l-.03.0343c-.0542.0615-.1815.206-.2421.2843L2.024 14.8h4.8948v.7682a.5764.5764 0 01-.5767.5761H0v-.3622c0-.4436.1102-.6414.2495-.8476L4.8582 9.23H.1922V7.7896h6.7266zm8.5513 8.3548a.4805.4805 0 01-.4803-.4798v-7.875h1.4416v8.3548H15.47zM20.6934 9.6C22.52 9.6 24 11.0807 24 12.9044c0 1.8252-1.4801 3.306-3.3066 3.306-1.8264 0-3.3066-1.4808-3.3066-3.306 0-1.8237 1.4802-3.3044 3.3066-3.3044zm-10.1412 5.253c1.0675 0 1.9324-.8645 1.9324-1.9312 0-1.065-.865-1.9295-1.9324-1.9295s-1.9324.8644-1.9324 1.9295c0 1.0667.865 1.9312 1.9324 1.9312zm10.1412-.0033c1.0737 0 1.945-.8707 1.945-1.9453 0-1.073-.8713-1.9436-1.945-1.9436-1.0753 0-1.945.8706-1.945 1.9436 0 1.0746.8697 1.9453 1.945 1.9453z" fill="#FFFFFF" transform="translate(2.6 2.6) scale(0.783)"></path></svg></span>Liên hệ Zalo</a>
+<a class="tram-fab" aria-label="Liên hệ Zalo" href="https://zalo.me/0362369102" style="display: inline-flex; align-items: center; gap: 10px; background: linear-gradient(135deg, #1A8CFF, #0068FF); color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 14px; padding: 8px 20px 8px 8px; border-radius: 999px; border: 2px solid #FFFFFF; box-shadow: 0 12px 26px rgba(0,104,255,0.4)"><span style="width: 38px; height: 38px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#0068FF"></rect><path d="M12.49 10.2722v-.4496h1.3467v6.3218h-.7704a.576.576 0 01-.5763-.5729l-.0006.0005a3.273 3.273 0 01-1.9372.6321c-1.8138 0-3.2844-1.4697-3.2844-3.2823 0-1.8125 1.4706-3.2822 3.2844-3.2822a3.273 3.273 0 011.9372.6321l.0006.0005zM6.9188 7.7896v.205c0 .3823-.051.6944-.2995 1.0605l-.03.0343c-.0542.0615-.1815.206-.2421.2843L2.024 14.8h4.8948v.7682a.5764.5764 0 01-.5767.5761H0v-.3622c0-.4436.1102-.6414.2495-.8476L4.8582 9.23H.1922V7.7896h6.7266zm8.5513 8.3548a.4805.4805 0 01-.4803-.4798v-7.875h1.4416v8.3548H15.47zM20.6934 9.6C22.52 9.6 24 11.0807 24 12.9044c0 1.8252-1.4801 3.306-3.3066 3.306-1.8264 0-3.3066-1.4808-3.3066-3.306 0-1.8237 1.4802-3.3044 3.3066-3.3044zm-10.1412 5.253c1.0675 0 1.9324-.8645 1.9324-1.9312 0-1.065-.865-1.9295-1.9324-1.9295s-1.9324.8644-1.9324 1.9295c0 1.0667.865 1.9312 1.9324 1.9312zm10.1412-.0033c1.0737 0 1.945-.8707 1.945-1.9453 0-1.073-.8713-1.9436-1.945-1.9436-1.0753 0-1.945.8706-1.945 1.9436 0 1.0746.8697 1.9453 1.945 1.9453z" fill="#FFFFFF" transform="translate(2.6 2.6) scale(0.783)"></path></svg></span><span class="tram-fab-text">Liên hệ Zalo</span></a>
 </div>
 
 </div>
