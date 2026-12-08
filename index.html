@@ -23,8 +23,6 @@
   h1{font-size:46px !important}
   h2{font-size:40px !important}
   section{padding-top:80px !important;padding-bottom:80px !important}
-  #meta-partner{padding-bottom:0 !important}
-  #meta-partner > div{padding:40px 22px !important}
   form{padding:32px 22px !important}
 }</style>
 
@@ -63,6 +61,47 @@ input,select,textarea,button{font-family:inherit}
 @keyframes tram-glow{0%,100%{box-shadow:0 0 0 6px rgba(34,193,241,0.12),0 0 50px rgba(34,193,241,0.55),inset -14px -18px 36px rgba(3,10,40,0.55),inset 8px 10px 24px rgba(255,255,255,0.25)}50%{box-shadow:0 0 0 10px rgba(34,193,241,0.18),0 0 90px rgba(34,193,241,0.85),inset -14px -18px 36px rgba(3,10,40,0.55),inset 8px 10px 24px rgba(255,255,255,0.3)}}
 @keyframes tram-twinkle{0%,100%{opacity:.15}50%{opacity:.9}}
 @media (max-width: 760px){.tram-scene{transform:scale(0.62)}}
+.tm-wrap{isolation:isolate}
+.tm-grid{position:absolute;inset:-40px;background-image:linear-gradient(rgba(124,203,255,0.09) 1px,transparent 1px),linear-gradient(90deg,rgba(124,203,255,0.09) 1px,transparent 1px);background-size:40px 40px;animation:tm-grid 8s linear infinite;-webkit-mask-image:radial-gradient(ellipse at 60% 50%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse at 60% 50%,#000 20%,transparent 75%)}
+.tm-orb{position:absolute;border-radius:50%;filter:blur(20px);animation:tm-float 12s ease-in-out infinite}
+.tm-orb2{animation-duration:15s;animation-direction:reverse}
+.tm-scan{position:absolute;left:0;right:0;height:120px;top:-120px;background:linear-gradient(180deg,rgba(34,193,241,0) 0%,rgba(34,193,241,0.10) 85%,rgba(124,243,255,0.5) 100%);animation:tm-scan 6s linear infinite;pointer-events:none}
+.tm-badge{align-self:flex-start;position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:10px;background:#FFFFFF;color:#0A1A3F;font-size:12px;font-weight:900;letter-spacing:0.12em;padding:9px 16px 9px 10px;border-radius:999px;box-shadow:0 0 0 4px rgba(34,193,241,0.18),0 0 30px rgba(34,193,241,0.45)}
+.tm-badge::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-50%;background:linear-gradient(100deg,transparent,rgba(124,203,255,0.55),transparent);animation:tm-shine 3.2s ease-in-out infinite}
+.tm-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;letter-spacing:0.06em}
+.tm-live{width:8px;height:8px;border-radius:50%;background:#2BD38A;box-shadow:0 0 0 0 rgba(43,211,138,0.7);animation:tm-live 1.6s ease-out infinite}
+.tm-caret{display:inline-block;width:7px;height:13px;margin-left:4px;background:#7CCBFF;vertical-align:-2px;animation:tm-blink 1s steps(1) infinite}
+.tm-grad-text{background:linear-gradient(90deg,#7CCBFF,#22C1F1,#7CF3FF,#7CCBFF);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:tm-hue 6s linear infinite}
+.tm-card{position:relative;border-radius:24px;padding:1px;overflow:hidden;background:rgba(124,203,255,0.16)}
+.tm-card::before{content:"";position:absolute;left:50%;top:50%;width:200%;aspect-ratio:1;transform:translate(-50%,-50%);background:conic-gradient(from 0deg,transparent 0 62%,rgba(34,193,241,0.9) 76%,#7CF3FF 80%,transparent 90%);animation:tm-rot 7s linear infinite}
+.tm-in{position:relative;height:100%;box-sizing:border-box;border-radius:23px;padding:24px;background:linear-gradient(160deg,rgba(16,34,82,0.96),rgba(7,16,42,0.98));backdrop-filter:blur(8px)}
+.tm-label{font-size:11px;font-weight:800;letter-spacing:0.16em;color:#7CCBFF}
+.tm-glow{text-shadow:0 0 24px rgba(34,193,241,0.55)}
+.tm-dot{aspect-ratio:1;border-radius:3px;background:#22C1F1;opacity:0.25;animation:tm-dot 2.6s ease-in-out infinite}
+.tm-line{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.2s cubic-bezier(.2,.8,.2,1)}
+.tm-area{opacity:0;transition:opacity 1.2s ease 0.8s}
+.tm-ring-prog{stroke-dashoffset:100;transition:stroke-dashoffset 1.8s cubic-bezier(.2,.8,.2,1)}
+.is-in .tm-line{stroke-dashoffset:0}
+.is-in .tm-area{opacity:1}
+.is-in .tm-ring-prog{stroke-dashoffset:var(--off)}
+.tm-ping{position:absolute;width:12px;height:12px;border-radius:50%;background:#7CF3FF;box-shadow:0 0 12px #7CF3FF}
+.tm-ping::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid #7CF3FF;animation:tm-pingk 1.8s ease-out infinite}
+.tm-spin-slow{animation:tm-rot 22s linear infinite}
+.tm-spin-rev{animation:tm-rot 14s linear infinite reverse}
+@keyframes tm-rot{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.tm-spin-slow,.tm-spin-rev{animation-name:tm-rot2}
+@keyframes tm-rot2{to{transform:rotate(360deg)}}
+@keyframes tm-grid{to{background-position:40px 40px}}
+@keyframes tm-float{0%,100%{transform:translate(0,0)}50%{transform:translate(60px,40px)}}
+@keyframes tm-scan{to{top:100%}}
+@keyframes tm-shine{0%{left:-50%}60%,100%{left:120%}}
+@keyframes tm-live{70%{box-shadow:0 0 0 8px rgba(43,211,138,0)}100%{box-shadow:0 0 0 0 rgba(43,211,138,0)}}
+@keyframes tm-blink{50%{opacity:0}}
+@keyframes tm-hue{to{background-position:300% 0}}
+@keyframes tm-dot{0%,100%{opacity:0.25;transform:scale(0.85)}40%{opacity:1;transform:scale(1);box-shadow:0 0 8px #22C1F1}}
+@keyframes tm-pingk{0%{transform:scale(0.6);opacity:1}100%{transform:scale(1.8);opacity:0}}
+@media (max-width: 760px){.tm-pad{padding:36px 18px !important;gap:32px !important}.tm-num.tm-glow{font-size:52px !important}#meta-partner h2{font-size:40px !important}}
+@media (prefers-reduced-motion: reduce){.tm-grid,.tm-orb,.tm-scan,.tm-badge::after,.tm-live,.tm-caret,.tm-grad-text,.tm-card::before,.tm-dot,.tm-spin-slow,.tm-spin-rev,.tm-ping::after{animation:none}}
 @media (prefers-reduced-motion: reduce){.tram-in,.tram-out,.tram-face,.tram-sweep,.tram-pulse,.tram-core,.tram-star{animation:none}}
 </style>
 
@@ -191,33 +230,77 @@ input,select,textarea,button{font-family:inherit}
 
 <!-- ============ META PARTNER ============ -->
 <section id="meta-partner" style="padding: 120px 24px 0">
-<div style="max-width: 1280px; margin: 0 auto; border-radius: 36px; padding: 64px 56px; box-sizing: border-box; color: #FFFFFF; background: radial-gradient(circle at 100% 0%, rgba(34,193,241,0.35) 0%, rgba(10,26,63,0) 45%), linear-gradient(150deg, #0A1A3F 0%, #0B2E73 60%, #0B4FD1 100%); display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
-<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
-<span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; background: #FFFFFF; color: #0A1A3F; font-size: 12px; font-weight: 900; letter-spacing: 0.12em; padding: 9px 16px 9px 10px; border-radius: 999px"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.5 1.9 3.1-.2.9 3 2.6 1.7-1 3 1 3-2.6 1.7-.9 3-3.1-.2L12 22.2l-2.5-1.9-3.1.2-.9-3-2.6-1.7 1-3-1-3 2.6-1.7.9-3 3.1.2z" fill="#0866FF"></path><path d="M8 12.3l2.7 2.7L16.2 9.5" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>META AGENCY PARTNER</span>
-<h2 style="margin: 0; font-size: 60px; line-height: 1.05; font-weight: 800; letter-spacing: -0.035em">Đối tác agency<br><span style="color: #7CCBFF">của Meta.</span></h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.8; color: #C8D8F2; max-width: 440px">TRẠM Digital Agency là đối tác agency trên Meta Partnership Home. Ngân sách khách hàng được vận hành đúng chuẩn chất lượng và vị trí hiển thị mà Meta yêu cầu.</p>
-<span style="font-size: 12px; color: #8FA6CC">Số liệu từ Meta Partnership Home, cập nhật 12/2026.</span>
+<div class="tm-wrap " style="position: relative; max-width: 1280px; margin: 0 auto; border-radius: 36px; overflow: hidden; background: #050B1F; color: #FFFFFF; box-shadow: 0 40px 80px rgba(5,11,31,0.35)">
+<div class="tm-grid" aria-hidden="true"></div>
+<div class="tm-orb" aria-hidden="true" style="width: 520px; height: 520px; left: -160px; top: -200px; background: radial-gradient(circle, rgba(11,99,229,0.55), rgba(11,99,229,0) 70%)"></div>
+<div class="tm-orb tm-orb2" aria-hidden="true" style="width: 460px; height: 460px; right: -120px; bottom: -180px; background: radial-gradient(circle, rgba(34,193,241,0.45), rgba(34,193,241,0) 70%)"></div>
+<div class="tm-scan" aria-hidden="true"></div>
+<div class="tm-pad" style="position: relative; padding: 64px 56px; display: flex; flex-wrap: wrap; gap: 48px; align-items: stretch">
+<div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 22px">
+<span class="tm-badge"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.5 1.9 3.1-.2.9 3 2.6 1.7-1 3 1 3-2.6 1.7-.9 3-3.1-.2L12 22.2l-2.5-1.9-3.1.2-.9-3-2.6-1.7 1-3-1-3 2.6-1.7.9-3 3.1.2z" fill="#0866FF"></path><path d="M8 12.3l2.7 2.7L16.2 9.5" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>META AGENCY PARTNER</span>
+<div class="tm-mono" style="display: flex; align-items: center; gap: 8px; color: #7CCBFF"><span class="tm-live"></span>LIVE DATA · META PARTNERSHIP HOME</div>
+<h2 style="margin: 0; font-size: 60px; line-height: 1.05; font-weight: 800; letter-spacing: -0.035em">Đối tác agency<br><span class="tm-grad-text">của Meta.</span></h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.8; color: #B9CBEA; max-width: 440px">TRẠM Digital Agency là đối tác agency trên Meta Partnership Home. Ngân sách khách hàng được vận hành đúng chuẩn chất lượng và vị trí hiển thị mà Meta yêu cầu.</p>
+<div class="tm-mono" style="display: flex; flex-direction: column; gap: 6px; color: #6F86B0; border-left: 2px solid #22C1F1; padding-left: 14px">
+<span>&gt; partner.status = <span style="color: #2BD38A">"active"</span></span>
+<span>&gt; qualifying_spend = <span style="color: #7CCBFF">100%</span></span>
+<span>&gt; updated = <span style="color: #7CCBFF">"12/2026"</span><span class="tm-caret"></span></span>
 </div>
-<div style="flex: 1.5 1 560px; min-width: 0; display: flex; flex-wrap: wrap; gap: 18px">
-<div style="flex: 1 1 260px; min-width: 0; box-sizing: border-box; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
-<span style="font-size: 12px; font-weight: 800; letter-spacing: 0.12em; color: #8FC4FF">NGÂN SÁCH ĐÃ VẬN HÀNH</span>
-<span style="font-size: 64px; line-height: 1; font-weight: 800; letter-spacing: -0.04em">$506.3K</span>
-<div style="display: flex; align-items: flex-end; gap: 6px; height: 44px" aria-hidden="true"><span style="flex: 1; height: 30%; border-radius: 4px; background: rgba(124,203,255,0.35)"></span><span style="flex: 1; height: 45%; border-radius: 4px; background: rgba(124,203,255,0.45)"></span><span style="flex: 1; height: 55%; border-radius: 4px; background: rgba(124,203,255,0.55)"></span><span style="flex: 1; height: 70%; border-radius: 4px; background: rgba(124,203,255,0.7)"></span><span style="flex: 1; height: 85%; border-radius: 4px; background: rgba(124,203,255,0.85)"></span><span style="flex: 1; height: 100%; border-radius: 4px; background: #22C1F1"></span></div>
-<span style="font-size: 14px; line-height: 1.6; color: #C8D8F2">Chi tiêu quảng cáo Meta do TRẠM quản lý cho khách hàng.</span>
 </div>
-<div style="flex: 1 1 260px; min-width: 0; box-sizing: border-box; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
-<span style="font-size: 12px; font-weight: 800; letter-spacing: 0.12em; color: #8FC4FF">TRANG KHÁCH HÀNG ĐANG CHẠY</span>
-<span style="font-size: 64px; line-height: 1; font-weight: 800; letter-spacing: -0.04em">76</span>
-<div style="display: grid; grid-template-columns: repeat(19, minmax(0, 1fr)); gap: 4px" aria-hidden="true"><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #7CCBFF"></span></div>
-<span style="font-size: 14px; line-height: 1.6; color: #C8D8F2">Fanpage khách hàng đang hoạt động quảng cáo cùng TRẠM.</span>
+<div style="flex: 1.6 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<div class="tm-card"><div class="tm-in" style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-end">
+<div style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 10px">
+<span class="tm-label">NGÂN SÁCH ĐÃ VẬN HÀNH</span>
+<span class="tm-num tm-glow" data-count="506.3" data-prefix="$" data-suffix="K" data-decimals="1" style="font-size: 72px; line-height: 1; font-weight: 800; letter-spacing: -0.04em">$506.3K</span>
+<span style="font-size: 14px; line-height: 1.6; color: #B9CBEA">Chi tiêu quảng cáo Meta do TRẠM quản lý cho khách hàng.</span>
 </div>
-<div style="flex: 1 1 260px; min-width: 0; box-sizing: border-box; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 14px; flex-direction: row; align-items: center; gap: 22px">
-<div style="position: relative; width: 120px; height: 120px; flex: 0 0 auto"><svg width="120" height="120" viewBox="0 0 120 120" aria-hidden="true" style="flex: 0 0 auto"><circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="10"></circle><circle cx="60" cy="60" r="50" fill="none" stroke="#2BD38A" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="100 100" transform="rotate(-90 60 60)"></circle></svg><span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 800">100%</span></div>
-<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 12px; font-weight: 800; letter-spacing: 0.12em; color: #8FC4FF">CHI TIÊU ĐẠT CHUẨN</span><span style="font-size: 14px; line-height: 1.6; color: #C8D8F2">Toàn bộ ngân sách thuộc nhóm chi tiêu đạt chuẩn chất lượng của Meta.</span></div>
+<div style="flex: 1.3 1 280px; min-width: 0; position: relative; height: 150px">
+<svg viewBox="0 0 400 150" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible">
+<defs><linearGradient id="tmArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22C1F1" stop-opacity="0.45"></stop><stop offset="1" stop-color="#22C1F1" stop-opacity="0"></stop></linearGradient><linearGradient id="tmLine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0B63E5"></stop><stop offset="1" stop-color="#7CF3FF"></stop></linearGradient></defs>
+<g stroke="rgba(124,203,255,0.12)" stroke-width="1"><line x1="0" y1="37" x2="400" y2="37"></line><line x1="0" y1="75" x2="400" y2="75"></line><line x1="0" y1="112" x2="400" y2="112"></line></g>
+<path class="tm-area" d="M0,130 C40,126 60,118 95,112 S155,96 185,90 S245,70 275,60 S345,32 400,16 L400,150 L0,150 Z" fill="url(#tmArea)"></path>
+<path class="tm-line" d="M0,130 C40,126 60,118 95,112 S155,96 185,90 S245,70 275,60 S345,32 400,16" fill="none" stroke="url(#tmLine)" stroke-width="3" pathLength="1" vector-effect="non-scaling-stroke" style="filter: drop-shadow(0 0 6px #22C1F1)"></path>
+</svg>
+<span class="tm-ping" style="right: -6px; top: 4px"></span>
+<span class="tm-mono" style="position: absolute; right: 0; bottom: -22px; font-size: 10px; color: #6F86B0">biểu đồ minh họa xu hướng</span>
 </div>
-<div style="flex: 1 1 260px; min-width: 0; box-sizing: border-box; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 14px; flex-direction: row; align-items: center; gap: 22px">
-<div style="position: relative; width: 120px; height: 120px; flex: 0 0 auto"><svg width="120" height="120" viewBox="0 0 120 120" aria-hidden="true" style="flex: 0 0 auto"><circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="10"></circle><circle cx="60" cy="60" r="50" fill="none" stroke="#22C1F1" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="99 100" transform="rotate(-90 60 60)"></circle></svg><span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 800">99%</span></div>
-<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 12px; font-weight: 800; letter-spacing: 0.12em; color: #8FC4FF">VỊ TRÍ HIỂN THỊ ĐẠT CHUẨN</span><span style="font-size: 14px; line-height: 1.6; color: #C8D8F2">Quảng cáo chạy trên các vị trí Meta khuyến nghị để tối ưu hiệu quả.</span></div>
+</div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 18px">
+<div class="tm-card" style="flex: 1 1 190px; min-width: 0"><div class="tm-in" style="display: flex; flex-direction: column; gap: 14px">
+<span class="tm-label">TRANG KHÁCH HÀNG ĐANG CHẠY</span>
+<span class="tm-num tm-glow" data-count="76" style="font-size: 64px; line-height: 1; font-weight: 800; letter-spacing: -0.04em">76</span>
+<div style="display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 5px" aria-hidden="true"><span class="tm-dot" style="animation-delay: 0.00s"></span><span class="tm-dot" style="animation-delay: 0.07s"></span><span class="tm-dot" style="animation-delay: 0.14s"></span><span class="tm-dot" style="animation-delay: 0.21s"></span><span class="tm-dot" style="animation-delay: 0.28s"></span><span class="tm-dot" style="animation-delay: 0.35s"></span><span class="tm-dot" style="animation-delay: 0.42s"></span><span class="tm-dot" style="animation-delay: 0.49s"></span><span class="tm-dot" style="animation-delay: 0.56s"></span><span class="tm-dot" style="animation-delay: 0.63s"></span><span class="tm-dot" style="animation-delay: 0.70s"></span><span class="tm-dot" style="animation-delay: 0.77s"></span><span class="tm-dot" style="animation-delay: 0.84s"></span><span class="tm-dot" style="animation-delay: 0.11s"></span><span class="tm-dot" style="animation-delay: 0.18s"></span><span class="tm-dot" style="animation-delay: 0.25s"></span><span class="tm-dot" style="animation-delay: 0.32s"></span><span class="tm-dot" style="animation-delay: 0.39s"></span><span class="tm-dot" style="animation-delay: 0.46s"></span><span class="tm-dot" style="animation-delay: 0.53s"></span><span class="tm-dot" style="animation-delay: 0.60s"></span><span class="tm-dot" style="animation-delay: 0.67s"></span><span class="tm-dot" style="animation-delay: 0.74s"></span><span class="tm-dot" style="animation-delay: 0.81s"></span><span class="tm-dot" style="animation-delay: 0.88s"></span><span class="tm-dot" style="animation-delay: 0.95s"></span><span class="tm-dot" style="animation-delay: 0.22s"></span><span class="tm-dot" style="animation-delay: 0.29s"></span><span class="tm-dot" style="animation-delay: 0.36s"></span><span class="tm-dot" style="animation-delay: 0.43s"></span><span class="tm-dot" style="animation-delay: 0.50s"></span><span class="tm-dot" style="animation-delay: 0.57s"></span><span class="tm-dot" style="animation-delay: 0.64s"></span><span class="tm-dot" style="animation-delay: 0.71s"></span><span class="tm-dot" style="animation-delay: 0.78s"></span><span class="tm-dot" style="animation-delay: 0.85s"></span><span class="tm-dot" style="animation-delay: 0.92s"></span><span class="tm-dot" style="animation-delay: 0.99s"></span><span class="tm-dot" style="animation-delay: 1.06s"></span><span class="tm-dot" style="animation-delay: 0.33s"></span><span class="tm-dot" style="animation-delay: 0.40s"></span><span class="tm-dot" style="animation-delay: 0.47s"></span><span class="tm-dot" style="animation-delay: 0.54s"></span><span class="tm-dot" style="animation-delay: 0.61s"></span><span class="tm-dot" style="animation-delay: 0.68s"></span><span class="tm-dot" style="animation-delay: 0.75s"></span><span class="tm-dot" style="animation-delay: 0.82s"></span><span class="tm-dot" style="animation-delay: 0.89s"></span><span class="tm-dot" style="animation-delay: 0.96s"></span><span class="tm-dot" style="animation-delay: 1.03s"></span><span class="tm-dot" style="animation-delay: 1.10s"></span><span class="tm-dot" style="animation-delay: 1.17s"></span><span class="tm-dot" style="animation-delay: 0.44s"></span><span class="tm-dot" style="animation-delay: 0.51s"></span><span class="tm-dot" style="animation-delay: 0.58s"></span><span class="tm-dot" style="animation-delay: 0.65s"></span><span class="tm-dot" style="animation-delay: 0.72s"></span><span class="tm-dot" style="animation-delay: 0.79s"></span><span class="tm-dot" style="animation-delay: 0.86s"></span><span class="tm-dot" style="animation-delay: 0.93s"></span><span class="tm-dot" style="animation-delay: 1.00s"></span><span class="tm-dot" style="animation-delay: 1.07s"></span><span class="tm-dot" style="animation-delay: 1.14s"></span><span class="tm-dot" style="animation-delay: 1.21s"></span><span class="tm-dot" style="animation-delay: 1.28s"></span><span class="tm-dot" style="animation-delay: 0.55s"></span><span class="tm-dot" style="animation-delay: 0.62s"></span><span class="tm-dot" style="animation-delay: 0.69s"></span><span class="tm-dot" style="animation-delay: 0.76s"></span><span class="tm-dot" style="animation-delay: 0.83s"></span><span class="tm-dot" style="animation-delay: 0.90s"></span><span class="tm-dot" style="animation-delay: 0.97s"></span><span class="tm-dot" style="animation-delay: 1.04s"></span><span class="tm-dot" style="animation-delay: 1.11s"></span><span class="tm-dot" style="animation-delay: 1.18s"></span><span class="tm-dot" style="animation-delay: 1.25s"></span></div>
+<span style="font-size: 14px; line-height: 1.6; color: #B9CBEA">Fanpage khách hàng đang hoạt động quảng cáo cùng TRẠM.</span>
+</div></div>
+<div class="tm-card" style="flex: 1 1 190px; min-width: 0"><div class="tm-in" style="display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center">
+<span class="tm-label">CHI TIÊU ĐẠT CHUẨN</span>
+<div style="position: relative; width: 136px; height: 136px">
+<svg width="136" height="136" viewBox="0 0 168 168" aria-hidden="true" style="position: absolute; inset: 0; overflow: visible">
+<defs><linearGradient id="tmR1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2BD38A"></stop><stop offset="1" stop-color="#7CF3C0"></stop></linearGradient></defs>
+<g class="tm-spin-slow" style="transform-origin: 84px 84px"><circle cx="84" cy="84" r="80" fill="none" stroke="rgba(124,203,255,0.35)" stroke-width="1" stroke-dasharray="2 7"></circle></g>
+<g class="tm-spin-rev" style="transform-origin: 84px 84px"><circle cx="84" cy="84" r="72" fill="none" stroke="rgba(124,203,255,0.25)" stroke-width="2" stroke-dasharray="40 12 4 12"></circle></g>
+<circle cx="84" cy="84" r="60" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="10"></circle>
+<circle class="tm-ring-prog" cx="84" cy="84" r="60" fill="none" stroke="url(#tmR1)" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="100 100" style="--off: 0; transform: rotate(-90deg); transform-origin: 84px 84px; filter: drop-shadow(0 0 8px #7CF3C0)"></circle>
+</svg>
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center"><span class="tm-num" data-count="100" data-suffix="%" style="font-size: 30px; font-weight: 800; letter-spacing: -0.03em">100%</span></div>
+</div>
+<span style="font-size: 14px; line-height: 1.6; color: #B9CBEA; max-width: 240px">Toàn bộ ngân sách đạt chuẩn chất lượng chi tiêu của Meta.</span>
+</div></div>
+<div class="tm-card" style="flex: 1 1 190px; min-width: 0"><div class="tm-in" style="display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center">
+<span class="tm-label">VỊ TRÍ HIỂN THỊ ĐẠT CHUẨN</span>
+<div style="position: relative; width: 136px; height: 136px">
+<svg width="136" height="136" viewBox="0 0 168 168" aria-hidden="true" style="position: absolute; inset: 0; overflow: visible">
+<defs><linearGradient id="tmR2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B63E5"></stop><stop offset="1" stop-color="#22C1F1"></stop></linearGradient></defs>
+<g class="tm-spin-slow" style="transform-origin: 84px 84px"><circle cx="84" cy="84" r="80" fill="none" stroke="rgba(124,203,255,0.35)" stroke-width="1" stroke-dasharray="2 7"></circle></g>
+<g class="tm-spin-rev" style="transform-origin: 84px 84px"><circle cx="84" cy="84" r="72" fill="none" stroke="rgba(124,203,255,0.25)" stroke-width="2" stroke-dasharray="40 12 4 12"></circle></g>
+<circle cx="84" cy="84" r="60" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="10"></circle>
+<circle class="tm-ring-prog" cx="84" cy="84" r="60" fill="none" stroke="url(#tmR2)" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="100 100" style="--off: 1; transform: rotate(-90deg); transform-origin: 84px 84px; filter: drop-shadow(0 0 8px #22C1F1)"></circle>
+</svg>
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center"><span class="tm-num" data-count="99" data-suffix="%" style="font-size: 30px; font-weight: 800; letter-spacing: -0.03em">99%</span></div>
+</div>
+<span style="font-size: 14px; line-height: 1.6; color: #B9CBEA; max-width: 240px">Quảng cáo chạy trên các vị trí Meta khuyến nghị.</span>
+</div></div>
+</div>
 </div>
 </div>
 </div>
@@ -734,6 +817,28 @@ input,select,textarea,button{font-family:inherit}
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
   window.addEventListener('resize', update);
   update();
+  // Meta stats: count-up + reveal
+  var meta = document.querySelector('#meta-partner .tm-wrap');
+  var nums = Array.prototype.slice.call(document.querySelectorAll('#meta-partner [data-count]'));
+  function fmt(el, v) {
+    var d = +(el.getAttribute('data-decimals') || 0);
+    el.textContent = (el.getAttribute('data-prefix') || '') + v.toFixed(d) + (el.getAttribute('data-suffix') || '');
+  }
+  nums.forEach(function (el) { fmt(el, 0); });
+  function startMeta() {
+    if (!meta || meta.classList.contains('is-in')) return;
+    meta.classList.add('is-in');
+    var t0 = performance.now();
+    (function step(now) {
+      var p = Math.min(1, (now - t0) / 1800), e = 1 - Math.pow(1 - p, 3);
+      nums.forEach(function (el) { fmt(el, +el.getAttribute('data-count') * e); });
+      if (p < 1) requestAnimationFrame(step);
+    })(t0);
+  }
+  if (meta && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { startMeta(); io.disconnect(); } }, { threshold: 0.25 });
+    io.observe(meta);
+  } else startMeta();
   // FAQ accordion
   var faqBtns = Array.prototype.slice.call(document.querySelectorAll('#faq button[aria-expanded]'));
   function setFaq(btn, open) {
