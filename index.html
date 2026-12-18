@@ -20,35 +20,25 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#F3F8FF}
+body{margin:0;background:#FFFFFF}
 a{color:#0866FF}a:hover{color:#0A4FC0}
 input,select,textarea,button{font-family:inherit}
 @keyframes tram-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .tram-track{animation:tram-marquee 32s linear infinite}
 @media (prefers-reduced-motion: reduce){.tram-track{animation:none}}
 @media (max-width: 1180px){.tram-social{display:none !important}}
-/* ===== TRẠM unified system (Meta blue, light tech) ===== */
-.tr-grad{background:linear-gradient(90deg,#0866FF 0%,#1A8CFF 45%,#00B2FF 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.tr-eye{counter-increment:trsec;display:inline-flex;align-items:center;gap:12px;align-self:flex-start;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;font-weight:700;letter-spacing:.2em;color:#0866FF;text-transform:uppercase}
-.tr-eye::before{content:counter(trsec,decimal-leading-zero);display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:26px;padding:0 8px;box-sizing:border-box;border-radius:999px;background:linear-gradient(135deg,#0866FF,#00B2FF);color:#FFFFFF;letter-spacing:.08em;box-shadow:0 6px 18px rgba(8,102,255,.35)}
-.tr-eye::after{content:"";width:56px;height:2px;border-radius:2px;background:linear-gradient(90deg,#0866FF,rgba(0,178,255,0))}
-.tr-eye-d{color:#7CF3FF}.tr-eye-d::before{box-shadow:0 0 18px rgba(34,193,241,.55)}.tr-eye-d::after{background:linear-gradient(90deg,#22C1F1,rgba(34,193,241,0))}
-.tr-link{position:relative;max-width:1280px;height:1px;margin:0 auto;background:linear-gradient(90deg,rgba(8,102,255,0),rgba(8,102,255,.25) 20%,rgba(8,102,255,.25) 80%,rgba(8,102,255,0));overflow:visible}
-.tr-link::before{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#0866FF;box-shadow:0 0 0 5px rgba(8,102,255,.14),0 0 20px rgba(8,102,255,.7)}
-.tr-link i{position:absolute;top:-1px;left:0;width:180px;height:3px;border-radius:3px;background:linear-gradient(90deg,rgba(0,178,255,0),#00B2FF,rgba(0,178,255,0));filter:drop-shadow(0 0 6px #00B2FF);animation:tr-run 5.5s linear infinite}
-@keyframes tr-run{0%{left:0;opacity:0}10%{opacity:1}90%{opacity:1}100%{left:calc(100% - 180px);opacity:0}}
-.tr-card{position:relative;transition:background .35s ease,box-shadow .35s ease}
-.tr-card::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,rgba(8,102,255,0),#0866FF,#00B2FF,rgba(0,178,255,0));opacity:0;transform:scaleX(.3);transition:opacity .35s,transform .5s}
-.tr-card:hover{background:#FFFFFF !important;box-shadow:inset 0 0 0 1px rgba(8,102,255,.35),0 18px 50px rgba(8,102,255,.16)}
-.tr-card:hover::before{opacity:1;transform:scaleX(1)}
-#services .tr-card:first-child:hover{background:linear-gradient(140deg,#0866FF 0%,#1A8CFF 55%,#22C1F1 100%) !important}
-.tr-faq{transition:background .3s}.tr-faq:hover{background:linear-gradient(90deg,rgba(8,102,255,.06),rgba(8,102,255,0))}
-#services > div > div:last-child,#why-us > div > div:last-child{box-shadow:0 30px 80px rgba(8,102,255,.10);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.tl-tile{box-shadow:0 0 0 1px rgba(8,102,255,.10),0 12px 28px rgba(8,102,255,.10)}
-.js-rv .tr-rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
-.js-rv .tr-rv.rv-in{opacity:1;transform:none}
-@media (max-width: 760px){.tr-eye{font-size:10.5px;letter-spacing:.16em;gap:10px}.tr-eye::after{width:32px}.tr-link i{width:90px}}
-@media (prefers-reduced-motion: reduce){.tr-link i{animation:none;display:none}.js-rv .tr-rv{opacity:1;transform:none}}
+/* ===== TRẠM route: the page is one transit line, each section a station ===== */
+.tr-eye{display:block;font-size:17px;font-weight:700;letter-spacing:-0.005em;color:#0866FF}
+.tr-eye-d{color:#7FC4FF}
+#clients,#meta-partner,#services,#why-us,#process,#proof,#faq,#contact{position:relative}
+@media (min-width: 1400px){
+#clients::before,#meta-partner::before,#services::before,#why-us::before,#process::before,#proof::before,#faq::before,#contact::before{content:"";position:absolute;left:calc(50% - 680px);top:0;bottom:0;width:4px;margin-left:-2px;background:#0866FF;z-index:1}
+#clients::before{top:118px}
+#contact::before{bottom:auto;height:136px}
+#clients::after,#meta-partner::after,#services::after,#why-us::after,#process::after,#proof::after,#faq::after,#contact::after{content:"";position:absolute;left:calc(50% - 680px);width:20px;height:20px;margin-left:-10px;box-sizing:border-box;border-radius:50%;background:#FFFFFF;border:5px solid #0866FF;z-index:2}
+#clients::after{top:112px}#meta-partner::after{top:184px}#services::after{top:144px}#why-us::after,#process::after,#faq::after{top:134px}#proof::after{top:50%}#contact::after{top:126px;width:26px;height:26px;margin-left:-13px;border-width:7px;background:#062A80;border-color:#7FC4FF}
+#contact::before{background:linear-gradient(#0866FF,#7FC4FF)}
+}
 
 .tram-stage{position:absolute;left:50%;top:50%;width:0;height:0;perspective:1400px;perspective-origin:50% 30%}
 .tram-scene{position:absolute;left:0;top:0;transform-style:preserve-3d}
@@ -89,7 +79,7 @@ input,select,textarea,button{font-family:inherit}
 .tm-card{position:relative;border-radius:24px;padding:1px;overflow:hidden;background:rgba(124,203,255,0.16)}
 .tm-card::before{content:"";position:absolute;left:50%;top:50%;width:200%;aspect-ratio:1;transform:translate(-50%,-50%);background:conic-gradient(from 0deg,transparent 0 62%,rgba(34,193,241,0.9) 76%,#7CF3FF 80%,transparent 90%);animation:tm-rot 7s linear infinite}
 .tm-in{position:relative;height:100%;box-sizing:border-box;border-radius:23px;padding:24px;background:linear-gradient(160deg,rgba(16,34,82,0.96),rgba(7,16,42,0.98));backdrop-filter:blur(8px)}
-.tm-label{font-size:11px;font-weight:800;letter-spacing:0.16em;color:#7CCBFF}
+.tm-label{font-size:14px;font-weight:600;letter-spacing:0;color:#BFE0FF}
 .tm-glow{text-shadow:0 0 24px rgba(34,193,241,0.55)}
 .tm-dot{aspect-ratio:1;border-radius:3px;background:#22C1F1;opacity:0.25;animation:tm-dot 2.6s ease-in-out infinite}
 .tm-line{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.2s cubic-bezier(.2,.8,.2,1)}
@@ -163,7 +153,7 @@ section > div{gap:28px !important}
 .tm-pad .tm-card div[style*="width: 136px"]{width:104px !important;height:104px !important}
 .tm-pad .tm-card div[style*="width: 136px"] svg{width:104px !important;height:104px !important}
 .tm-pad .tm-card span[data-suffix]{font-size:22px !important}
-.tm-pad .tm-card .tm-label{font-size:9.5px !important;letter-spacing:0.12em !important}
+.tm-pad .tm-card .tm-label{font-size:12px !important;letter-spacing:0 !important}
 #services > div{gap:28px !important}
 #services article{flex:1 1 calc(50% - 1px) !important;min-height:0 !important;padding:16px 14px !important;gap:8px !important}
 #services article:first-child{flex-basis:100% !important;padding:24px 18px !important}
@@ -210,7 +200,7 @@ form input,form select{height:46px !important}
 .tm-pad .tm-card div[style*="width: 136px"]{width:78px !important;height:78px !important}
 .tm-pad .tm-card div[style*="width: 136px"] svg{width:78px !important;height:78px !important}
 .tm-pad .tm-card span[data-suffix]{font-size:17px !important}
-.tm-pad .tm-label{font-size:9px !important;letter-spacing:0.1em !important;line-height:1.35 !important}
+.tm-pad .tm-label{font-size:12px !important;letter-spacing:0 !important;line-height:1.35 !important}
 .tm-pad h2{font-size:28px !important}
 .tram-orbit-box{height:360px !important;flex-basis:100% !important}
 .tram-scene{transform:scale(0.5) !important}
@@ -282,7 +272,7 @@ footer > div{gap:28px !important}
 </head>
 <body>
 
-<div style="font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #0A1A3F; background: radial-gradient(900px 700px at 100% 16%, rgba(8,102,255,0.13), rgba(243,248,255,0) 70%), radial-gradient(800px 700px at 0% 38%, rgba(0,178,255,0.12), rgba(243,248,255,0) 70%), radial-gradient(900px 800px at 100% 62%, rgba(8,102,255,0.10), rgba(243,248,255,0) 70%), radial-gradient(800px 700px at 0% 84%, rgba(0,178,255,0.10), rgba(243,248,255,0) 70%), linear-gradient(rgba(8,102,255,0.055) 1px, transparent 1px) 0 0 / 48px 48px, linear-gradient(90deg, rgba(8,102,255,0.055) 1px, transparent 1px) 0 0 / 48px 48px, #F3F8FF; counter-reset: trsec; width: 100%; position: relative">
+<div style="font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #0A1633; background: #FFFFFF; width: 100%; position: relative">
 
 <!-- ============ HEADER ============ -->
 <header class="tr-head" style="position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.80); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(8,102,255,0.12); box-shadow: 0 6px 24px rgba(8,102,255,0.08)">
@@ -314,7 +304,7 @@ footer > div{gap:28px !important}
 <div class="tm-scan" aria-hidden="true"></div>
 <div style="position: relative; max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
 <div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 26px">
-<div class="tm-mono" style="display: inline-flex; align-self: flex-start; align-items: center; gap: 10px; padding: 8px 14px; border: 1px solid rgba(124,203,255,0.3); border-radius: 999px; background: rgba(34,193,241,0.08); color: #7CCBFF"><span class="tm-live"></span>TRẠM AGENCY · AGENCY DIGITAL MARKETING</div>
+<div style="align-self: flex-start; font-size: 16px; font-weight: 600; color: #BFE0FF">Agency digital marketing tại TP. Hồ Chí Minh</div>
 <h1 style="margin: 0; font-size: 66px; line-height: 1.04; font-weight: 800; letter-spacing: -0.04em">Một ý tưởng.<br><span class="tm-grad-text">Nhiều điểm chạm.</span></h1>
 <p style="margin: 0; font-size: 18px; line-height: 1.75; color: #B9CBEA; max-width: 560px">TRẠM Agency chạy quảng cáo đa nền tảng, cho thuê tài khoản Facebook, xác minh tích xanh, sản xuất video, 2D/3D và thiết kế website. Chúng tôi không tách rời media, creative và dữ liệu — mỗi kênh có vai trò riêng trong cùng một hành trình khách hàng.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 14px">
@@ -335,7 +325,7 @@ footer > div{gap:28px !important}
 <!-- ============ ECOSYSTEM MARQUEE ============ -->
 <section id="platforms" style="background: #062A80; color: #FFFFFF; padding: 30px 24px; overflow: hidden">
 <div style="max-width: 1280px; margin: 0 auto; display: flex; align-items: center; gap: 48px">
-<span style="flex: 0 0 auto; font-size: 13px; font-weight: 800; letter-spacing: 0.14em; color: #22C1F1">HỆ SINH THÁI TRẠM</span>
+<span style="flex: 0 0 auto; font-size: 16px; font-weight: 700; letter-spacing: 0; color: #22C1F1">Hệ sinh thái TRẠM</span>
 <div style="flex: 1 1 auto; min-width: 0; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent)">
 <div class="tram-track" style="display: flex; gap: 64px; width: max-content; font-size: 15px; font-weight: 700">
 
@@ -372,8 +362,8 @@ footer > div{gap:28px !important}
 <section id="clients" style="padding: 110px 0 0">
 <div style="max-width: 1280px; margin: 0 auto; padding: 0 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px 48px">
 <div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
-<span class="tr-eye">KHÁCH HÀNG ĐỒNG HÀNH</span>
-<h2 style="margin: 0; font-size: 64px; line-height: 1.05; font-weight: 800; letter-spacing: -0.035em"><span class="tr-grad">250+</span> thương hiệu<br>đang đồng hành cùng TRẠM.</h2>
+<span class="tr-eye">Khách hàng</span>
+<h2 style="margin: 0; font-size: 64px; line-height: 1.05; font-weight: 800; letter-spacing: -0.035em"><span>250+</span> thương hiệu<br>đang đồng hành cùng TRẠM.</h2>
 </div>
 <p style="flex: 0 1 420px; margin: 0; font-size: 17px; line-height: 1.8; color: #5A6B85">Từ tập đoàn, chuỗi F&amp;B, giáo dục đến cơ quan nhà nước — TRẠM Agency đồng hành trong hành trình chuyển đổi số toàn diện cho doanh nghiệp Việt.</p>
 </div>
@@ -624,7 +614,6 @@ footer > div{gap:28px !important}
 </div>
 </section>
 
-<div class="tr-link" aria-hidden="true"><i></i></div>
 <!-- ============ META PARTNER ============ -->
 <section id="meta-partner" style="padding: 120px 24px 0">
 <div class="tm-wrap " style="position: relative; max-width: 1280px; margin: 0 auto; border-radius: 36px; overflow: hidden; background: #062A80; color: #FFFFFF; box-shadow: 0 40px 80px rgba(6,42,128,0.35)">
@@ -635,19 +624,14 @@ footer > div{gap:28px !important}
 <div class="tm-pad" style="position: relative; padding: 64px 56px; display: flex; flex-wrap: wrap; gap: 48px; align-items: stretch">
 <div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 22px">
 <span class="tm-badge"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.5 1.9 3.1-.2.9 3 2.6 1.7-1 3 1 3-2.6 1.7-.9 3-3.1-.2L12 22.2l-2.5-1.9-3.1.2-.9-3-2.6-1.7 1-3-1-3 2.6-1.7.9-3 3.1.2z" fill="#0866FF"></path><path d="M8 12.3l2.7 2.7L16.2 9.5" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>META AGENCY PARTNER</span>
-<div class="tm-mono" style="display: flex; align-items: center; gap: 8px; color: #7CCBFF"><span class="tm-live"></span>LIVE DATA · META PARTNERSHIP HOME</div>
 <h2 style="margin: 0; font-size: 60px; line-height: 1.05; font-weight: 800; letter-spacing: -0.035em">Đối tác agency<br><span class="tm-grad-text">của Meta.</span></h2>
 <p style="margin: 0; font-size: 17px; line-height: 1.8; color: #B9CBEA; max-width: 440px">TRẠM Digital Agency là đối tác agency trên Meta Partnership Home. Ngân sách khách hàng được vận hành đúng chuẩn chất lượng và vị trí hiển thị mà Meta yêu cầu.</p>
-<div class="tm-mono" style="display: flex; flex-direction: column; gap: 6px; color: #6F86B0; border-left: 2px solid #22C1F1; padding-left: 14px">
-<span>&gt; partner.status = <span style="color: #22C1F1">"active"</span></span>
-<span>&gt; qualifying_spend = <span style="color: #7CCBFF">100%</span></span>
-<span>&gt; updated = <span style="color: #7CCBFF">"12/2026"</span><span class="tm-caret"></span></span>
-</div>
+<p style="margin: 0; font-size: 13px; color: #8FB4E8">Số liệu từ Meta Partnership Home, cập nhật 12/2026.</p>
 </div>
 <div style="flex: 1.6 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
 <div class="tm-card"><div class="tm-in" style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-end">
 <div style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 10px">
-<span class="tm-label">NGÂN SÁCH ĐÃ VẬN HÀNH</span>
+<span class="tm-label">Ngân sách đã vận hành</span>
 <span class="tm-num tm-glow" data-count="506.3" data-prefix="$" data-suffix="K" data-decimals="1" style="font-size: 72px; line-height: 1; font-weight: 800; letter-spacing: -0.04em">$506.3K</span>
 <span style="font-size: 14px; line-height: 1.6; color: #B9CBEA">Chi tiêu quảng cáo Meta do TRẠM quản lý cho khách hàng.</span>
 </div>
@@ -659,18 +643,18 @@ footer > div{gap:28px !important}
 <path class="tm-line" d="M0,130 C40,126 60,118 95,112 S155,96 185,90 S245,70 275,60 S345,32 400,16" fill="none" stroke="url(#tmLine)" stroke-width="3" pathLength="1" vector-effect="non-scaling-stroke" style="filter: drop-shadow(0 0 6px #22C1F1)"></path>
 </svg>
 <span class="tm-ping" style="right: -6px; top: 4px"></span>
-<span class="tm-mono" style="position: absolute; right: 0; bottom: -22px; font-size: 10px; color: #6F86B0">biểu đồ minh họa xu hướng</span>
+<span style="position: absolute; right: 0; bottom: -22px; font-size: 11px; color: #8FB4E8">Biểu đồ minh họa xu hướng</span>
 </div>
 </div></div>
 <div style="display: flex; flex-wrap: wrap; gap: 18px">
 <div class="tm-card" style="flex: 1 1 190px; min-width: 0"><div class="tm-in" style="display: flex; flex-direction: column; gap: 14px">
-<span class="tm-label">TRANG KHÁCH HÀNG ĐANG CHẠY</span>
+<span class="tm-label">Trang khách hàng đang chạy</span>
 <span class="tm-num tm-glow" data-count="76" style="font-size: 64px; line-height: 1; font-weight: 800; letter-spacing: -0.04em">76</span>
 <div style="display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 5px" aria-hidden="true"><span class="tm-dot" style="animation-delay: 0.00s"></span><span class="tm-dot" style="animation-delay: 0.07s"></span><span class="tm-dot" style="animation-delay: 0.14s"></span><span class="tm-dot" style="animation-delay: 0.21s"></span><span class="tm-dot" style="animation-delay: 0.28s"></span><span class="tm-dot" style="animation-delay: 0.35s"></span><span class="tm-dot" style="animation-delay: 0.42s"></span><span class="tm-dot" style="animation-delay: 0.49s"></span><span class="tm-dot" style="animation-delay: 0.56s"></span><span class="tm-dot" style="animation-delay: 0.63s"></span><span class="tm-dot" style="animation-delay: 0.70s"></span><span class="tm-dot" style="animation-delay: 0.77s"></span><span class="tm-dot" style="animation-delay: 0.84s"></span><span class="tm-dot" style="animation-delay: 0.11s"></span><span class="tm-dot" style="animation-delay: 0.18s"></span><span class="tm-dot" style="animation-delay: 0.25s"></span><span class="tm-dot" style="animation-delay: 0.32s"></span><span class="tm-dot" style="animation-delay: 0.39s"></span><span class="tm-dot" style="animation-delay: 0.46s"></span><span class="tm-dot" style="animation-delay: 0.53s"></span><span class="tm-dot" style="animation-delay: 0.60s"></span><span class="tm-dot" style="animation-delay: 0.67s"></span><span class="tm-dot" style="animation-delay: 0.74s"></span><span class="tm-dot" style="animation-delay: 0.81s"></span><span class="tm-dot" style="animation-delay: 0.88s"></span><span class="tm-dot" style="animation-delay: 0.95s"></span><span class="tm-dot" style="animation-delay: 0.22s"></span><span class="tm-dot" style="animation-delay: 0.29s"></span><span class="tm-dot" style="animation-delay: 0.36s"></span><span class="tm-dot" style="animation-delay: 0.43s"></span><span class="tm-dot" style="animation-delay: 0.50s"></span><span class="tm-dot" style="animation-delay: 0.57s"></span><span class="tm-dot" style="animation-delay: 0.64s"></span><span class="tm-dot" style="animation-delay: 0.71s"></span><span class="tm-dot" style="animation-delay: 0.78s"></span><span class="tm-dot" style="animation-delay: 0.85s"></span><span class="tm-dot" style="animation-delay: 0.92s"></span><span class="tm-dot" style="animation-delay: 0.99s"></span><span class="tm-dot" style="animation-delay: 1.06s"></span><span class="tm-dot" style="animation-delay: 0.33s"></span><span class="tm-dot" style="animation-delay: 0.40s"></span><span class="tm-dot" style="animation-delay: 0.47s"></span><span class="tm-dot" style="animation-delay: 0.54s"></span><span class="tm-dot" style="animation-delay: 0.61s"></span><span class="tm-dot" style="animation-delay: 0.68s"></span><span class="tm-dot" style="animation-delay: 0.75s"></span><span class="tm-dot" style="animation-delay: 0.82s"></span><span class="tm-dot" style="animation-delay: 0.89s"></span><span class="tm-dot" style="animation-delay: 0.96s"></span><span class="tm-dot" style="animation-delay: 1.03s"></span><span class="tm-dot" style="animation-delay: 1.10s"></span><span class="tm-dot" style="animation-delay: 1.17s"></span><span class="tm-dot" style="animation-delay: 0.44s"></span><span class="tm-dot" style="animation-delay: 0.51s"></span><span class="tm-dot" style="animation-delay: 0.58s"></span><span class="tm-dot" style="animation-delay: 0.65s"></span><span class="tm-dot" style="animation-delay: 0.72s"></span><span class="tm-dot" style="animation-delay: 0.79s"></span><span class="tm-dot" style="animation-delay: 0.86s"></span><span class="tm-dot" style="animation-delay: 0.93s"></span><span class="tm-dot" style="animation-delay: 1.00s"></span><span class="tm-dot" style="animation-delay: 1.07s"></span><span class="tm-dot" style="animation-delay: 1.14s"></span><span class="tm-dot" style="animation-delay: 1.21s"></span><span class="tm-dot" style="animation-delay: 1.28s"></span><span class="tm-dot" style="animation-delay: 0.55s"></span><span class="tm-dot" style="animation-delay: 0.62s"></span><span class="tm-dot" style="animation-delay: 0.69s"></span><span class="tm-dot" style="animation-delay: 0.76s"></span><span class="tm-dot" style="animation-delay: 0.83s"></span><span class="tm-dot" style="animation-delay: 0.90s"></span><span class="tm-dot" style="animation-delay: 0.97s"></span><span class="tm-dot" style="animation-delay: 1.04s"></span><span class="tm-dot" style="animation-delay: 1.11s"></span><span class="tm-dot" style="animation-delay: 1.18s"></span><span class="tm-dot" style="animation-delay: 1.25s"></span></div>
 <span style="font-size: 14px; line-height: 1.6; color: #B9CBEA">Fanpage khách hàng đang hoạt động quảng cáo cùng TRẠM.</span>
 </div></div>
 <div class="tm-card" style="flex: 1 1 190px; min-width: 0"><div class="tm-in" style="display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center">
-<span class="tm-label">CHI TIÊU ĐẠT CHUẨN</span>
+<span class="tm-label">Chi tiêu đạt chuẩn</span>
 <div style="position: relative; width: 136px; height: 136px">
 <svg width="136" height="136" viewBox="0 0 168 168" aria-hidden="true" style="position: absolute; inset: 0; overflow: visible">
 <defs><linearGradient id="tmR1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22C1F1"></stop><stop offset="1" stop-color="#7CF3FF"></stop></linearGradient></defs>
@@ -684,7 +668,7 @@ footer > div{gap:28px !important}
 <span style="font-size: 14px; line-height: 1.6; color: #B9CBEA; max-width: 240px">Toàn bộ ngân sách đạt chuẩn chất lượng chi tiêu của Meta.</span>
 </div></div>
 <div class="tm-card" style="flex: 1 1 190px; min-width: 0"><div class="tm-in" style="display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center">
-<span class="tm-label">VỊ TRÍ HIỂN THỊ ĐẠT CHUẨN</span>
+<span class="tm-label">Vị trí hiển thị đạt chuẩn</span>
 <div style="position: relative; width: 136px; height: 136px">
 <svg width="136" height="136" viewBox="0 0 168 168" aria-hidden="true" style="position: absolute; inset: 0; overflow: visible">
 <defs><linearGradient id="tmR2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0866FF"></stop><stop offset="1" stop-color="#22C1F1"></stop></linearGradient></defs>
@@ -703,23 +687,22 @@ footer > div{gap:28px !important}
 </div>
 </section>
 
-<div class="tr-link" aria-hidden="true"><i></i></div>
 <!-- ============ SERVICES ============ -->
 <section id="services" style="padding: 140px 24px 120px">
 <div style="max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 72px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px">
 <div style="flex: 1 1 640px; display: flex; flex-direction: column; gap: 24px">
-<span class="tr-eye">HỆ GIẢI PHÁP THEO TỪNG ĐIỂM CHẠM</span>
-<h2 style="margin: 0; font-size: 72px; line-height: 1.04; font-weight: 800; letter-spacing: -0.035em">Không chỉ chạy quảng cáo.<br><span class="tr-grad">Chúng tôi thiết kế cả đường đi.</span></h2>
+<span class="tr-eye">Dịch vụ</span>
+<h2 style="margin: 0; font-size: 72px; line-height: 1.04; font-weight: 800; letter-spacing: -0.035em">Không chỉ chạy quảng cáo.<br><span>Chúng tôi thiết kế cả đường đi.</span></h2>
 </div>
 <p style="flex: 0 1 440px; margin: 0; font-size: 17px; line-height: 1.8; color: #5A6B85">7 dịch vụ cốt lõi, ghép thành một hệ thống: từ tích xanh uy tín, tài khoản và quảng cáo đa nền tảng, đến video, 2D/3D và website chuyển đổi.</p>
 </div>
-<div style="display: flex; flex-wrap: wrap; border: 1px solid rgba(8,102,255,0.14); border-radius: 28px; overflow: hidden; background: rgba(255,255,255,0.72)">
+<div style="display: flex; flex-wrap: wrap; border: 1px solid rgba(8,102,255,0.14); border-radius: 28px; overflow: hidden; background: #FFFFFF">
 
 <article class="tr-card" style="flex: 2 1 560px; min-height: 360px; box-sizing: border-box; padding: 34px; display: flex; flex-direction: column; gap: 16px; border-right: 1px solid rgba(8,102,255,0.10); border-bottom: 1px solid rgba(8,102,255,0.10); background: linear-gradient(140deg, #0866FF 0%, #1A8CFF 55%, #22C1F1 100%); color: #FFFFFF">
 <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px">
 <div style="display: flex; flex-direction: column; gap: 12px">
-<span style="font-size: 12px; font-weight: 800; letter-spacing: 0.12em; color: #BFE3FF">01 / TRUST · TÍCH XANH</span>
+<span style="font-size: 14px; font-weight: 600; color: #BFE3FF">Tích xanh</span>
 <div style="display: flex; flex-wrap: wrap; gap: 8px"><span style="background: #FFFFFF; color: #0866FF; font-size: 11px; font-weight: 900; letter-spacing: 0.1em; padding: 6px 12px; border-radius: 999px">BESTSELLER</span><span style="background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.5); color: #FFFFFF; font-size: 11px; font-weight: 900; letter-spacing: 0.1em; padding: 5px 12px; border-radius: 999px">ĐỘC QUYỀN TẠI TRẠM</span></div>
 </div>
 <div style="width: 60px; height: 60px; border-radius: 16px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; color: #1D8CFF; flex: 0 0 auto">
@@ -743,7 +726,7 @@ footer > div{gap:28px !important}
 <article class="tr-card" style="flex: 1 1 280px; min-height: 360px; box-sizing: border-box; padding: 34px; display: flex; flex-direction: column; gap: 16px; border-right: 1px solid rgba(8,102,255,0.10); border-bottom: 1px solid rgba(8,102,255,0.10); background: transparent; color: #0A1A3F">
 <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px">
 <div style="display: flex; flex-direction: column; gap: 12px">
-<span style="font-size: 12px; font-weight: 800; letter-spacing: 0.12em; color: #0A1A3F">02 / ADS</span>
+<span style="font-size: 14px; font-weight: 600; color: #0866FF">Quảng cáo</span>
 
 </div>
 <div style="width: 60px; height: 60px; border-radius: 16px; background: #EAF2FF; display: flex; align-items: center; justify-content: center; color: #0866FF; flex: 0 0 auto">
@@ -767,7 +750,7 @@ footer > div{gap:28px !important}
 <article class="tr-card" style="flex: 1 1 280px; min-height: 360px; box-sizing: border-box; padding: 34px; display: flex; flex-direction: column; gap: 16px; border-right: 1px solid rgba(8,102,255,0.10); border-bottom: 1px solid rgba(8,102,255,0.10); background: transparent; color: #0A1A3F">
 <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px">
 <div style="display: flex; flex-direction: column; gap: 12px">
-<span style="font-size: 12px; font-weight: 800; letter-spacing: 0.12em; color: #0A1A3F">03 / MEDIA</span>
+<span style="font-size: 14px; font-weight: 600; color: #0866FF">Tài khoản quảng cáo</span>
 
 </div>
 <div style="width: 60px; height: 60px; border-radius: 16px; background: #EAF1FF; display: flex; align-items: center; justify-content: center; color: #1877F2; flex: 0 0 auto">
@@ -791,7 +774,7 @@ footer > div{gap:28px !important}
 <article class="tr-card" style="flex: 1 1 280px; min-height: 360px; box-sizing: border-box; padding: 34px; display: flex; flex-direction: column; gap: 16px; border-right: 1px solid rgba(8,102,255,0.10); border-bottom: 1px solid rgba(8,102,255,0.10); background: transparent; color: #0A1A3F">
 <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px">
 <div style="display: flex; flex-direction: column; gap: 12px">
-<span style="font-size: 12px; font-weight: 800; letter-spacing: 0.12em; color: #0A1A3F">04 / VIDEO</span>
+<span style="font-size: 14px; font-weight: 600; color: #0866FF">Video</span>
 
 </div>
 <div style="width: 60px; height: 60px; border-radius: 16px; background: #EAF2FF; display: flex; align-items: center; justify-content: center; color: #0866FF; flex: 0 0 auto">
@@ -813,7 +796,7 @@ footer > div{gap:28px !important}
 <article class="tr-card" style="flex: 1 1 280px; min-height: 360px; box-sizing: border-box; padding: 34px; display: flex; flex-direction: column; gap: 16px; border-right: 1px solid rgba(8,102,255,0.10); border-bottom: 1px solid rgba(8,102,255,0.10); background: transparent; color: #0A1A3F">
 <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px">
 <div style="display: flex; flex-direction: column; gap: 12px">
-<span style="font-size: 12px; font-weight: 800; letter-spacing: 0.12em; color: #0A1A3F">05 / RESCUE</span>
+<span style="font-size: 14px; font-weight: 600; color: #0866FF">Hỗ trợ tài khoản</span>
 
 </div>
 <div style="width: 60px; height: 60px; border-radius: 16px; background: #EAF2FF; display: flex; align-items: center; justify-content: center; color: #0866FF; flex: 0 0 auto">
@@ -835,7 +818,7 @@ footer > div{gap:28px !important}
 <article class="tr-card" style="flex: 1 1 280px; min-height: 360px; box-sizing: border-box; padding: 34px; display: flex; flex-direction: column; gap: 16px; border-right: 1px solid rgba(8,102,255,0.10); border-bottom: 1px solid rgba(8,102,255,0.10); background: transparent; color: #0A1A3F">
 <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px">
 <div style="display: flex; flex-direction: column; gap: 12px">
-<span style="font-size: 12px; font-weight: 800; letter-spacing: 0.12em; color: #0A1A3F">06 / 2D · 3D</span>
+<span style="font-size: 14px; font-weight: 600; color: #0866FF">Đồ họa 2D, 3D</span>
 
 </div>
 <div style="width: 60px; height: 60px; border-radius: 16px; background: #EAF2FF; display: flex; align-items: center; justify-content: center; color: #0866FF; flex: 0 0 auto">
@@ -857,7 +840,7 @@ footer > div{gap:28px !important}
 <article class="tr-card" style="flex: 1 1 280px; min-height: 360px; box-sizing: border-box; padding: 34px; display: flex; flex-direction: column; gap: 16px; border-right: 1px solid rgba(8,102,255,0.10); border-bottom: 1px solid rgba(8,102,255,0.10); background: transparent; color: #0A1A3F">
 <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px">
 <div style="display: flex; flex-direction: column; gap: 12px">
-<span style="font-size: 12px; font-weight: 800; letter-spacing: 0.12em; color: #0A1A3F">07 / WEB</span>
+<span style="font-size: 14px; font-weight: 600; color: #0866FF">Website</span>
 
 </div>
 <div style="width: 60px; height: 60px; border-radius: 16px; background: #EAF2FF; display: flex; align-items: center; justify-content: center; color: #0866FF; flex: 0 0 auto">
@@ -880,52 +863,45 @@ footer > div{gap:28px !important}
 </div>
 </section>
 
-<div class="tr-link" aria-hidden="true"><i></i></div>
 <!-- ============ WHY US ============ -->
-<section id="why-us" style="background: rgba(255,255,255,0.72); padding: 130px 24px">
+<section id="why-us" style="background: #EEF4FD; padding: 130px 24px">
 <div style="max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 72px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px">
 <div style="flex: 1 1 700px; display: flex; flex-direction: column; gap: 24px">
-<span class="tr-eye">ĐIỀU LÀM TRẠM KHÁC ĐI</span>
-<h2 style="margin: 0; font-size: 72px; line-height: 1.04; font-weight: 800; letter-spacing: -0.035em">Rõ ràng trong cách làm.<br><span class="tr-grad">Táo bạo trong cách kể.</span></h2>
+<span class="tr-eye">Cách TRẠM làm việc</span>
+<h2 style="margin: 0; font-size: 72px; line-height: 1.04; font-weight: 800; letter-spacing: -0.035em">Rõ ràng trong cách làm.<br><span>Táo bạo trong cách kể.</span></h2>
 </div>
 <p style="flex: 0 1 470px; margin: 0; font-size: 17px; line-height: 1.8; color: #5A6B85">Một đối tác tốt không chỉ nói về kết quả. Họ giúp bạn biết mình đang dùng gì, đang ở bước nào và quyết định tiếp theo là gì.</p>
 </div>
-<div style="display: flex; flex-wrap: wrap; border: 1px solid rgba(8,102,255,0.14); border-radius: 28px; overflow: hidden; background: rgba(255,255,255,0.72)">
+<div style="display: flex; flex-wrap: wrap; border: 1px solid rgba(8,102,255,0.14); border-radius: 28px; overflow: hidden; background: #FFFFFF">
 
 <div class="tr-card" style="flex: 1 1 360px; min-height: 226px; box-sizing: border-box; padding: 40px 38px; display: flex; flex-direction: column; gap: 14px; border-right: 1px solid rgba(8,102,255,0.14); border-bottom: 1px solid rgba(8,102,255,0.14)">
-<span style="font-size: 12px; font-weight: 800; letter-spacing: 0.1em; color: #0866FF">01</span>
-<h3 style="margin: 12px 0 0; font-size: 21px; font-weight: 700; letter-spacing: -0.01em">Phạm vi minh bạch</h3>
+<h3 style="margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -0.01em">Phạm vi minh bạch</h3>
 <p style="margin: 0; font-size: 15px; line-height: 1.7; color: #5A6B85">Nêu rõ dịch vụ bao gồm gì, điều kiện nào cần chuẩn bị và phần nào cần phối hợp.</p>
 </div>
 
 <div class="tr-card" style="flex: 1 1 360px; min-height: 226px; box-sizing: border-box; padding: 40px 38px; display: flex; flex-direction: column; gap: 14px; border-right: 1px solid rgba(8,102,255,0.14); border-bottom: 1px solid rgba(8,102,255,0.14)">
-<span style="font-size: 12px; font-weight: 800; letter-spacing: 0.1em; color: #0866FF">02</span>
-<h3 style="margin: 12px 0 0; font-size: 21px; font-weight: 700; letter-spacing: -0.01em">Creative có chủ đích</h3>
+<h3 style="margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -0.01em">Creative có chủ đích</h3>
 <p style="margin: 0; font-size: 15px; line-height: 1.7; color: #5A6B85">Mỗi nội dung bắt đầu từ một insight và một hành động mong muốn, không chạy theo hình thức.</p>
 </div>
 
 <div class="tr-card" style="flex: 1 1 360px; min-height: 226px; box-sizing: border-box; padding: 40px 38px; display: flex; flex-direction: column; gap: 14px; border-right: 1px solid rgba(8,102,255,0.14); border-bottom: 1px solid rgba(8,102,255,0.14)">
-<span style="font-size: 12px; font-weight: 800; letter-spacing: 0.1em; color: #0866FF">03</span>
-<h3 style="margin: 12px 0 0; font-size: 21px; font-weight: 700; letter-spacing: -0.01em">Ưu tiên theo dữ liệu</h3>
+<h3 style="margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -0.01em">Ưu tiên theo dữ liệu</h3>
 <p style="margin: 0; font-size: 15px; line-height: 1.7; color: #5A6B85">Đặt câu hỏi đúng trước khi thay đổi ngân sách, thông điệp hoặc cấu trúc chiến dịch.</p>
 </div>
 
 <div class="tr-card" style="flex: 1 1 360px; min-height: 226px; box-sizing: border-box; padding: 40px 38px; display: flex; flex-direction: column; gap: 14px; border-right: 1px solid rgba(8,102,255,0.14); border-bottom: 1px solid rgba(8,102,255,0.14)">
-<span style="font-size: 12px; font-weight: 800; letter-spacing: 0.1em; color: #0866FF">04</span>
-<h3 style="margin: 12px 0 0; font-size: 21px; font-weight: 700; letter-spacing: -0.01em">Một đầu mối hỗ trợ</h3>
+<h3 style="margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -0.01em">Một đầu mối hỗ trợ</h3>
 <p style="margin: 0; font-size: 15px; line-height: 1.7; color: #5A6B85">Giảm thời gian chuyển tiếp giữa tài khoản, chiến dịch và nội dung khi cần xử lý.</p>
 </div>
 
 <div class="tr-card" style="flex: 1 1 360px; min-height: 226px; box-sizing: border-box; padding: 40px 38px; display: flex; flex-direction: column; gap: 14px; border-right: 1px solid rgba(8,102,255,0.14); border-bottom: 1px solid rgba(8,102,255,0.14)">
-<span style="font-size: 12px; font-weight: 800; letter-spacing: 0.1em; color: #0866FF">05</span>
-<h3 style="margin: 12px 0 0; font-size: 21px; font-weight: 700; letter-spacing: -0.01em">Báo cáo để hành động</h3>
+<h3 style="margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -0.01em">Báo cáo để hành động</h3>
 <p style="margin: 0; font-size: 15px; line-height: 1.7; color: #5A6B85">Tập trung vào trạng thái, tín hiệu quan trọng và việc cần làm tiếp theo.</p>
 </div>
 
 <div class="tr-card" style="flex: 1 1 360px; min-height: 226px; box-sizing: border-box; padding: 40px 38px; display: flex; flex-direction: column; gap: 14px; border-right: 1px solid rgba(8,102,255,0.14); border-bottom: 1px solid rgba(8,102,255,0.14)">
-<span style="font-size: 12px; font-weight: 800; letter-spacing: 0.1em; color: #0866FF">06</span>
-<h3 style="margin: 12px 0 0; font-size: 21px; font-weight: 700; letter-spacing: -0.01em">Không hứa quá mức</h3>
+<h3 style="margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -0.01em">Không hứa quá mức</h3>
 <p style="margin: 0; font-size: 15px; line-height: 1.7; color: #5A6B85">Tư vấn theo tình trạng thực tế và chính sách nền tảng, không bán những lời hứa ngoài kiểm soát.</p>
 </div>
 
@@ -933,12 +909,11 @@ footer > div{gap:28px !important}
 </div>
 </section>
 
-<div class="tr-link" aria-hidden="true"><i></i></div>
 <!-- ============ PROCESS ============ -->
 <section id="process" style="padding: 130px 24px">
 <div style="max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 72px">
 <div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 26px">
-<span class="tr-eye">QUY TRÌNH LÀM VIỆC</span>
+<span class="tr-eye">Quy trình</span>
 <h2 style="margin: 0; font-size: 72px; line-height: 1.04; font-weight: 800; letter-spacing: -0.035em">Từ tín hiệu đầu tiên đến chiến dịch hoàn chỉnh.</h2>
 <p style="margin: 0; font-size: 17px; line-height: 1.8; color: #5A6B85">Bạn không cần chuẩn bị một bản brief dài. Chỉ cần mô tả tình trạng hiện tại, TRẠM sẽ giúp bạn xác định bước tiếp theo.</p>
 <div style="display: flex; align-items: center; gap: 16px; background: #EEF5FF; border: 1px solid #CFE2FB; border-radius: 16px; padding: 18px 20px; max-width: 500px"><div style="flex: 0 0 30px; height: 30px; border-radius: 50%; background: #0866FF; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"></path></svg></div><span style="font-size: 13px; line-height: 1.6; color: #0A1A3F">Trao đổi ban đầu không thay thế việc kiểm tra chính sách của từng nền tảng.</span></div>
@@ -981,7 +956,6 @@ footer > div{gap:28px !important}
 </div>
 </section>
 
-<div class="tr-link" aria-hidden="true"><i></i></div>
 <!-- ============ PROOF / SAMPLE REPORT ============ -->
 <section id="proof" style="background: radial-gradient(circle at 0% 100%, #E3EEFF 0%, rgba(245,248,253,0) 40%), #F5F8FD; padding: 130px 24px">
 <div style="max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 80px; align-items: center">
@@ -1018,8 +992,8 @@ footer > div{gap:28px !important}
 <div style="position: absolute; right: 0; bottom: 0; width: 128px; height: 128px; border-radius: 50%; background: #22C1F1; color: #0A1A3F; display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(12deg); box-shadow: 0 16px 30px rgba(20,120,170,0.3)"><span style="font-size: 34px; font-weight: 900; font-style: italic">01</span><span style="font-size: 10px; font-weight: 900; letter-spacing: 0.1em">SAMPLE ONLY</span></div>
 </div>
 <div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 26px">
-<span class="tr-eye">MẪU BÁO CÁO — MINH HỌA CẤU TRÚC</span>
-<h2 style="margin: 0; font-size: 72px; line-height: 1.04; font-weight: 800; letter-spacing: -0.035em">Không chỉ bàn giao tài khoản.<br><span class="tr-grad">Bàn giao sự rõ ràng.</span></h2>
+<span class="tr-eye">Báo cáo mẫu</span>
+<h2 style="margin: 0; font-size: 72px; line-height: 1.04; font-weight: 800; letter-spacing: -0.035em">Không chỉ bàn giao tài khoản.<br><span>Bàn giao sự rõ ràng.</span></h2>
 <p style="margin: 0; font-size: 17px; line-height: 1.8; color: #5A6B85">Đây là bố cục minh họa cách TRẠM có thể sắp xếp thông tin: tài nguyên đang dùng, tín hiệu nội dung và việc cần làm tiếp theo. Số liệu thực tế sẽ được thống nhất theo từng chiến dịch.</p>
 <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px">
 
@@ -1035,12 +1009,11 @@ footer > div{gap:28px !important}
 </div>
 </section>
 
-<div class="tr-link" aria-hidden="true"><i></i></div>
 <!-- ============ FAQ ============ -->
 <section id="faq" style="padding: 130px 24px">
 <div style="max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 72px">
 <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
-<span class="tr-eye">CÂU HỎI THƯỜNG GẶP</span>
+<span class="tr-eye">Hỏi đáp</span>
 <h2 style="margin: 0; font-size: 72px; line-height: 1.04; font-weight: 800; letter-spacing: -0.035em">Biết rõ trước khi bắt đầu.</h2>
 <p style="margin: 0; font-size: 17px; line-height: 1.8; color: #5A6B85; max-width: 430px">Nếu câu hỏi của bạn chưa có ở đây, hãy gửi tình trạng cụ thể để nhận câu trả lời phù hợp hơn.</p>
 </div>
@@ -1109,8 +1082,8 @@ footer > div{gap:28px !important}
 <section id="contact" style="background: radial-gradient(circle at 0% 0%, rgba(11,99,229,0.35) 0%, rgba(6,42,128,0) 45%), #062A80; color: #FFFFFF; padding: 120px 24px">
 <div class="ct-wrap" style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 64px; align-items: flex-start">
 <div class="ct-left" style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
-<span class="tr-eye tr-eye-d">BẮT ĐẦU TỪ MỘT CUỘC TRAO ĐỔI NGẮN</span>
-<h2 style="margin: 0; font-size: 64px; line-height: 1.05; font-weight: 800; letter-spacing: -0.035em">Bạn đang muốn<br><span class="tm-grad-text">đi xa hơn ở đâu?</span></h2>
+<span class="tr-eye tr-eye-d">Liên hệ</span>
+<h2 style="margin: 0; font-size: 64px; line-height: 1.05; font-weight: 800; letter-spacing: -0.035em">Bạn đang muốn<br><span>đi xa hơn ở đâu?</span></h2>
 <p style="margin: 0; font-size: 17px; line-height: 1.75; color: #B9CBEA; max-width: 480px">Mô tả bài toán, chúng tôi sẽ phản hồi với một góc nhìn rõ ràng về kênh, nguồn lực và bước tiếp theo.</p>
 <div class="ct-list"><a class="ct-row" href="tel:+84362369102"><span class="ct-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg></span><span class="ct-txt"><span class="ct-lab">HOTLINE</span><span class="ct-val">0362 369 102</span></span><span class="ct-go">→</span></a><a class="ct-row" href="mailto:Cuongpham.contact@gmail.com"><span class="ct-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg></span><span class="ct-txt"><span class="ct-lab">EMAIL</span><span class="ct-val">Cuongpham.contact@gmail.com</span></span><span class="ct-go">→</span></a><a class="ct-row" href="https://zalo.me/0362369102" target="_blank" rel="noopener"><span class="ct-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg></span><span class="ct-txt"><span class="ct-lab">ZALO</span><span class="ct-val">Nhắn tin với TRẠM</span></span><span class="ct-go">→</span></a><a class="ct-row" href="https://www.google.com/maps/search/?api=1&amp;query=HM+Town+412+Nguy%E1%BB%85n+Th%E1%BB%8B+Minh+Khai+H%E1%BB%93+Ch%C3%AD+Minh" target="_blank" rel="noopener"><span class="ct-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg></span><span class="ct-txt"><span class="ct-lab">VĂN PHÒNG</span><span class="ct-val">Tầng 14, Tòa nhà HM Town, 412 Nguyễn Thị Minh Khai, Phường Bàn Cờ, TP. Hồ Chí Minh</span></span><span class="ct-go">→</span></a></div>
 <div style="display: flex; align-items: center; gap: 12px"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: #8FA6CC">THEO DÕI TRẠM</span><a class="ct-soc" href="https://www.facebook.com/TramAgency.vn" aria-label="Facebook" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 8h2.5V4.5H14A4 4 0 0 0 10 8.5V11H7.5v3.5H10V21h3.5v-6.5H16l.5-3.5h-3V8.8c0-.5.3-.8.5-.8z"></path></svg></a><a class="ct-soc" href="https://zalo.me/0362369102" aria-label="Zalo" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg></a><a class="ct-soc" href="https://tramagency.vn" aria-label="Website" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"></path></svg></a><a class="ct-soc" href="mailto:Cuongpham.contact@gmail.com" aria-label="Email" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg></a></div>
@@ -1242,17 +1215,6 @@ footer > div{gap:28px !important}
       window.location.href = 'mailto:Cuongpham.contact@gmail.com?subject=' + encodeURIComponent('Yêu cầu tư vấn từ tramagency.vn — ' + name) + '&body=' + encodeURIComponent(body);
     });
   }
-})();
-/* scroll reveal */
-(function(){
-  if(!('IntersectionObserver' in window)) return;
-  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var sel='section:not(#hero):not(#platforms) .tr-eye, section:not(#hero) h2, section:not(#hero) h2 + p, section:not(#hero) > div > div > p, .tr-card, .tl-rows, .tm-wrap, #process li, #proof > div > div, .tr-faq, .ct-list, .ct-form';
-  var els=[].slice.call(document.querySelectorAll(sel));
-  document.documentElement.classList.add('js-rv');
-  els.forEach(function(el){ el.classList.add('tr-rv'); var sib=el.parentElement?[].indexOf.call(el.parentElement.children,el):0; el.style.transitionDelay=Math.min(sib,6)*70+'ms'; });
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('rv-in');io.unobserve(e.target);}})},{rootMargin:'0px 0px -8% 0px'});
-  els.forEach(function(el){io.observe(el);});
 })();
 
 </script>
