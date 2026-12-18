@@ -37,7 +37,36 @@ details{transition:box-shadow .3s}details[open]{box-shadow:inset 0 0 0 1.5px rgb
 @media (prefers-reduced-motion: reduce){.dg-beams,.dg-beams i::after{animation:none}.dg-beams i::after{display:none}}
 details summary{cursor:pointer;list-style:none}details summary::-webkit-details-marker{display:none}
 input,select{font:inherit}
-@media (max-width:900px){.g2,.g3,.g4{grid-template-columns:minmax(0,1fr)!important}.nav{display:none!important}.h1{font-size:36px!important}.h2{font-size:28px!important}.pad{padding:56px 20px!important}}
+@media (max-width:900px){.g2{grid-template-columns:minmax(0,1fr)!important}.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))!important}.nav{display:none!important}.h1{font-size:36px!important}.h2{font-size:28px!important}.pad{padding:56px 20px!important}}
+@media (max-width:600px){
+.topbar{padding:14px 16px 0!important;flex-wrap:nowrap!important}.topbar img{height:30px!important}.topbar > a:last-child{padding:9px 16px!important;font-size:14px!important;white-space:nowrap}
+.pad{padding:40px 16px!important;gap:22px!important}
+.hero-grid{padding-top:32px!important;padding-bottom:40px!important;gap:28px!important}
+.h1{font-size:30px!important;line-height:1.18!important;letter-spacing:-.5px!important}.h2{font-size:24px!important}
+.hero-grid p{font-size:16px!important}
+.hero-ctas{display:grid!important;grid-template-columns:1fr 1fr;gap:10px!important}.hero-ctas a{padding:14px 8px!important;font-size:14px!important;text-align:center;white-space:nowrap;justify-content:center}
+.hero-ticks{display:grid!important;grid-template-columns:1fr 1fr;gap:8px 12px!important;font-size:13.5px!important}
+.hero-card{padding:20px!important;gap:14px!important}.hero-card > div:nth-child(4) span:last-child{font-size:24px!important}
+.g3,.g4{gap:10px!important}
+.g3 > div,.g4 > div{padding:16px!important;gap:8px!important;border-radius:14px!important}
+.g4 > div > div:first-child{font-size:24px!important}
+.g3 svg{width:28px!important;height:28px!important}
+.g3 b,.g4 b{font-size:15px!important;line-height:1.3}
+.g3 p,.g4 p{font-size:13px!important;line-height:1.5!important}
+.steps > div{border-top-width:3px!important;padding:14px 0 0!important}.steps > div > div:first-child{font-size:28px!important}
+.budgets{flex-wrap:nowrap!important;justify-content:flex-start!important;overflow-x:auto;gap:8px!important;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}.budgets::-webkit-scrollbar{display:none}
+.budgets button{flex:0 0 auto;padding:9px 16px!important;font-size:14px!important;min-height:40px!important}
+.cmp{overflow:visible!important;border:0!important;border-radius:0!important}
+.cmp table,.cmp tbody{display:block;min-width:0!important}.cmp thead{display:none}
+.cmp tr{display:grid!important;grid-template-columns:1fr 1fr;border:1px solid rgba(8,102,255,.14);border-radius:14px;margin-bottom:8px;overflow:hidden;background:#fff}
+.cmp td{border-top:0!important;padding:10px 14px!important;font-size:14px!important;text-align:left!important}
+.cmp td:first-child{grid-column:1 / -1;font-weight:700;background:#F5F8FD;padding:10px 14px!important}
+.cmp td:nth-child(2)::before,.cmp td:nth-child(3)::before{display:block;font-size:11.5px;font-weight:600;color:#5A6B85;margin-bottom:2px}
+.cmp td:nth-child(2)::before{content:"Tự chạy, tự kê khai"}.cmp td:nth-child(3)::before{content:"Qua TRẠM Agency"}
+.savebox{padding:20px!important;gap:6px!important}.savebox > div:last-child{font-size:30px!important}.savebox b{font-size:17px!important}
+details{padding:16px 18px!important}details summary{font-size:16px!important}details p{font-size:14.5px!important}
+.form-card{padding:20px!important;gap:12px!important}.form-card input,.form-card select{padding:12px 14px!important}
+}
 </style>
 
 </head>
@@ -47,7 +76,7 @@ input,select{font:inherit}
 
 <!-- HERO -->
 <section class="dg" style="position:relative;overflow:hidden;background:linear-gradient(160deg,#0866FF 0%,#1A8CFF 60%,#22C1F1 100%);color:#fff"><div class="dg-beams" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<div style="max-width:1200px;margin:0 auto;padding:24px 32px 0;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap">
+<div class="topbar" style="max-width:1200px;margin:0 auto;padding:24px 32px 0;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap">
 <a href="https://tramagency.vn/" aria-label="TRẠM Agency – về trang chủ" style="display:flex;align-items:center;gap:10px;text-decoration:none">
 <img src="/img/tram-lockup-w.png" alt="TRẠM Agency" style="height:40px;width:auto;display:block">
 </a>
@@ -60,23 +89,23 @@ input,select{font:inherit}
 <a href="#dang-ky" style="background:#fff;color:#0866FF;font-weight:700;font-size:15px;padding:12px 22px;border-radius:999px;box-shadow:0 10px 24px rgba(4,40,140,.25);text-decoration:none">Nhận tư vấn</a>
 </div>
 
-<div class="g2 pad" style="max-width:1200px;margin:0 auto;padding:72px 32px 96px;display:grid;gap:56px;align-items:center">
+<div class="g2 pad hero-grid" style="max-width:1200px;margin:0 auto;padding:72px 32px 96px;display:grid;gap:56px;align-items:center">
 <div style="display:flex;flex-direction:column;gap:24px">
 <div style="align-self:flex-start;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.14);color:#fff;font-size:14px;font-weight:700;padding:8px 16px;border-radius:999px">VAT Billing – Invoice Credit Line</div>
 <h1 class="h1" style="margin:0;font-size:52px;line-height:1.12;font-weight:800;letter-spacing:-1px">Chạy quảng cáo Facebook có <span style="background:linear-gradient(transparent 60%,rgba(255,255,255,.3) 60%)">hoá đơn VAT</span> đầy đủ, không lo thuế nhà thầu</h1>
 <p style="margin:0;font-size:19px;line-height:1.6;color:rgba(255,255,255,.88);max-width:540px">TRẠM Agency thanh toán ngân sách quảng cáo thay doanh nghiệp, xuất hoá đơn GTGT hợp lệ và chịu trách nhiệm kê khai. Bạn chỉ việc tập trung bán hàng.</p>
-<div style="display:flex;gap:14px;flex-wrap:wrap">
+<div class="hero-ctas" style="display:flex;gap:14px;flex-wrap:wrap">
 <a href="#dang-ky" style="background:#fff;color:#0866FF;font-weight:800;font-size:17px;padding:16px 28px;border-radius:999px;box-shadow:0 14px 34px rgba(4,40,140,.3);text-decoration:none">Nhận báo giá miễn phí</a>
 <a href="#so-sanh" style="border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);color:#fff;font-weight:700;font-size:17px;padding:16px 28px;border-radius:999px;text-decoration:none">Xem bảng so sánh</a>
 </div>
-<div style="display:flex;gap:24px;flex-wrap:wrap;font-size:15px;color:rgba(255,255,255,.88)">
+<div class="hero-ticks" style="display:flex;gap:24px;flex-wrap:wrap;font-size:15px;color:rgba(255,255,255,.88)">
 <span style="display:flex;gap:8px;align-items:center"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#FFFFFF" stroke-width="3"><path d="M5 12l5 5L20 7"></path></svg>Phí dịch vụ 4,5%</span>
 <span style="display:flex;gap:8px;align-items:center"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#FFFFFF" stroke-width="3"><path d="M5 12l5 5L20 7"></path></svg>Không cần thẻ quốc tế</span>
 <span style="display:flex;gap:8px;align-items:center"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#FFFFFF" stroke-width="3"><path d="M5 12l5 5L20 7"></path></svg>Khấu trừ GTGT đầy đủ</span>
 </div>
 </div>
 
-<div style="background:#fff;color:#0A1633;border-radius:24px;padding:32px;box-shadow:0 30px 80px rgba(4,40,140,.35);display:flex;flex-direction:column;gap:20px">
+<div class="hero-card" style="background:#fff;color:#0A1633;border-radius:24px;padding:32px;box-shadow:0 30px 80px rgba(4,40,140,.35);display:flex;flex-direction:column;gap:20px">
 <div style="font-size:15px;font-weight:700;color:#0866FF">Ví dụ: ngân sách 1 tỷ/tháng</div>
 <div style="display:flex;flex-direction:column;gap:8px">
 <div style="display:flex;justify-content:space-between;font-size:15px"><span>Tự chạy, tự kê khai</span><b style="color:#c8102e">1,187,470,588 đ</b></div>
@@ -118,7 +147,7 @@ input,select{font:inherit}
 <div style="font-size:17px;font-weight:700;color:#0866FF">So sánh chi phí</div>
 <h2 class="h2" style="margin:0;font-size:38px;line-height:1.2;font-weight:800">Chọn ngân sách, xem ngay chênh lệch</h2>
 </div>
-<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+<div class="budgets" style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
 
 <button type="button" style="min-height:44px;padding:10px 22px;border-radius:999px;font:inherit;font-size:16px;font-weight:700;cursor:pointer;background:#fff;color:#0866FF;border:1.5px solid rgba(8,102,255,.3)">200 triệu</button>
 
@@ -131,7 +160,7 @@ input,select{font:inherit}
 <button type="button" style="min-height:44px;padding:10px 22px;border-radius:999px;font:inherit;font-size:16px;font-weight:700;cursor:pointer;background:#fff;color:#0866FF;border:1.5px solid rgba(8,102,255,.3)">5 tỷ</button>
 
 </div>
-<div style="overflow-x:auto;border-radius:20px;border:1px solid rgba(8,102,255,.14)">
+<div class="cmp" style="overflow-x:auto;border-radius:20px;border:1px solid rgba(8,102,255,.14)">
 <table style="width:100%;min-width:620px;border-collapse:collapse;font-size:16px">
 <thead><tr style="background:linear-gradient(90deg,#0866FF,#1A8CFF);color:#fff">
 <th style="text-align:left;padding:18px 24px;font-weight:700">Hạng mục</th>
@@ -159,7 +188,7 @@ input,select{font:inherit}
 </tbody>
 </table>
 </div>
-<div style="background:linear-gradient(120deg,#0866FF 0%,#1A8CFF 60%,#22C1F1 100%);border-radius:20px;padding:28px 32px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;color:#fff">
+<div class="savebox" style="background:linear-gradient(120deg,#0866FF 0%,#1A8CFF 60%,#22C1F1 100%);border-radius:20px;padding:28px 32px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;color:#fff">
 <div style="display:flex;flex-direction:column;gap:4px"><b style="font-size:20px">Giảm tổng tiền thanh toán / tháng</b><span style="font-size:15px;color:rgba(255,255,255,.88)">Chênh lệch chi phí thực sau thuế: 24,823,529 đ</span></div>
 <div style="font-size:40px;font-weight:800;color:#fff">58,870,588 đ</div>
 </div>
@@ -192,7 +221,7 @@ input,select{font:inherit}
 <div style="font-size:17px;font-weight:700;color:#0866FF">Quy trình</div>
 <h2 class="h2" style="margin:0;font-size:38px;line-height:1.2;font-weight:800">Bắt đầu trong 4 bước</h2>
 </div>
-<div class="g4" style="display:grid;gap:20px">
+<div class="g4 steps" style="display:grid;gap:20px">
 <div style="border-top:4px solid #22C1F1;padding-top:20px;display:flex;flex-direction:column;gap:10px"><div style="font-size:40px;font-weight:800;color:#0866FF">01</div><b style="font-size:18px">Đăng ký tư vấn</b><p style="margin:0;font-size:15px;line-height:1.6;color:#5A6B85">Để lại thông tin, TRẠM liên hệ báo giá theo ngân sách của bạn.</p></div>
 <div style="border-top:4px solid #22C1F1;padding-top:20px;display:flex;flex-direction:column;gap:10px"><div style="font-size:40px;font-weight:800;color:#0866FF">02</div><b style="font-size:18px">Ký hợp đồng</b><p style="margin:0;font-size:15px;line-height:1.6;color:#5A6B85">Thống nhất phí dịch vụ, hình thức thanh toán và xuất hoá đơn.</p></div>
 <div style="border-top:4px solid #22C1F1;padding-top:20px;display:flex;flex-direction:column;gap:10px"><div style="font-size:40px;font-weight:800;color:#0866FF">03</div><b style="font-size:18px">Chạy quảng cáo</b><p style="margin:0;font-size:15px;line-height:1.6;color:#5A6B85">Chuyển khoản ngân sách bằng VND, đội ngũ của bạn chạy quảng cáo như bình thường.</p></div>
@@ -223,7 +252,7 @@ input,select{font:inherit}
 <span>Zalo: <a href="https://zalo.me/0362369102" style="color:#fff;font-weight:800;text-decoration:none">0362 369 102</a></span><span>Email: <a href="mailto:tramagencydigital@gmail.com" style="color:#fff;font-weight:800;text-decoration:none">tramagencydigital@gmail.com</a></span>
 </div>
 </div>
-<div style="background:#fff;color:#0A1633;border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:16px">
+<div class="form-card" style="background:#fff;color:#0A1633;border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:16px">
 
 
 <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600">Họ và tên<input type="text" placeholder="Nguyễn Văn A" style="padding:14px 16px;border:1.5px solid #cfdcec;border-radius:12px;font-size:16px"></label>
